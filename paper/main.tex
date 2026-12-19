@@ -6,13 +6,14 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{hyperref}
+\usepackage{xurl}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=blue,
   citecolor=blue,
   urlcolor=blue,
-  pdftitle={Non-Crossing Interval Encodings of Tamari Intervals: Unconditional Proofs of Chapoton's Degree-Minimality, Motzkin-Count, and Antichain Conjectures},
+  pdftitle={Tamari Interval Diagrams and Chapoton's Valence Polynomial: Direct Proofs of Degree Minimality, Motzkin Bijection, and the Antichain Property},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -42,16 +43,16 @@
 \newcommand{\lsp}{\operatorname{lsp}}
 \newcommand{\rsp}{\operatorname{rsp}}
 
-\title{Non-Crossing Interval Encodings of Tamari Intervals:\\
-Unconditional Proofs of Chapoton's Degree-Minimality,\\
-Motzkin-Count, and Antichain Conjectures}
+\title{Tamari Interval Diagrams and Chapoton's Valence Polynomial:\\
+Direct Proofs of Degree Minimality, Motzkin Bijection,\\
+and the Antichain Property}
 
 \author{Lluis Eriksson}
 \date{December 19, 2026}
 
 \begin{document}
 \maketitle
-\emergencystretch=2em
+\emergencystretch=2.5em
 
 \begin{abstract}
 In 2017, F.~Chapoton introduced a four-variable valence polynomial
@@ -59,159 +60,178 @@ $\DD_n(x,y,\yb,\xb)$ enumerating intervals in the Tamari lattice $\Tam_n$
 according to the four edge types incident to an interval $(S,T)$ in the
 Hasse diagram of $\Int(\Tam_n)$ (arXiv:1711.05027v1;
 \emph{Ann.\ Math.\ Blaise Pascal} 25 (2018), no.\ 2, pp.\ 299 to 314).
-We introduce a self-contained combinatorial encoding of $\Int(\Tam_n)$ by
-pairs $(f,g)$ of non-crossing right-interval and left-interval functions on
-$\{0,\dots,n-1\}$ satisfying the single two-cycle avoidance condition
-$f(i) < j$ or $g(j) > i$ for all $i < j$.
-In this encoding, all four valence exponents $(\deg_x,\deg_y,\deg_{\yb},\deg_{\xb})$
-take explicit elementary forms, yielding completely unconditional,
-self-contained analytical proofs for all $n \ge 1$ of three open claims from
-Section~4.1 of Chapoton (arXiv:1711.05027v1):
-(1)~Conjecture~4.6 (degree minimality): $\deg_x+\deg_y+\deg_{\yb}+\deg_{\xb} \ge n-1$
-with equality if and only if $(S,T)$ is a simple interval $(S,S)$, and
-with sharp minimum $n$ for every non-trivial interval $S < T$ ($n \ge 2$);
-(2)~Conjecture~4.7 (Motzkin enumeration): the set
+Building on the interval-diagram encoding of Tamari intervals due to
+Combe (arXiv:1904.05841, arXiv:1904.00658) and the interval-poset framework
+of Ch\^atel and Pons (arXiv:1311.3922; \emph{J.\ Combin.\ Theory Ser.\ A}
+134 (2015), pp.\ 58 to 97), written here in inorder endpoint coordinates
+$(f,g)$ on $\{0,\dots,n-1\}$, we obtain elementary expressions for all four
+valence exponents $(\deg_x,\deg_y,\deg_{\yb},\deg_{\xb})$ and analyze
+three claims from Section~4.1 of Chapoton (arXiv:1711.05027v1) for all
+$n \ge 1$ without assuming Conjecture~2.2:
+(1)~Conjecture~4.6 (degree minimality): we give a direct combinatorial proof
+via singleton blocking witnesses that $\deg_x+\deg_y+\deg_{\yb} \ge n-1$
+and $\deg_{\xb}+\deg_y+\deg_{\yb} \ge n-1$, hence
+$\deg_x+\deg_y+\deg_{\yb}+\deg_{\xb} \ge n-1$ with equality if and only if
+$S=T$, and we exhibit a construction showing that the minimum over
+non-trivial intervals $S < T$ is $n$ for every $n \ge 2$ (we also note that
+Conjecture~4.6 follows directly from Chapoton's Proposition~4.4 and
+Lemma~4.1).
+(2)~Conjecture~4.7 (Motzkin enumeration): we prove that
 $\mathcal{C}_n = \{I \in \Int(\Tam_n) : \deg_x+\deg_y = \deg_{\xb}+\deg_{\yb} = n-1\}$
-is in explicit bijection with non-crossing partial matchings on $\{1,\dots,n-1\}$,
-proving $|\mathcal{C}_n| = M_{n-1}$ (OEIS A001006), refining the count to
-$\sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \binom{n-1}{2k} C_k (x\xb)^{n-1-k}(y\yb)^k$,
-and proving unconditionally (without assuming Conjecture~2.2) that $\mathcal{C}_n$
-coincides with the set of intervals in Proposition~4.8, equivalently those
-containing every upper cover of $S$ and every lower cover of $T$; and
-(3)~Chapoton's antichain remark following Conjecture~4.7: $\mathcal{C}_n$ is an
-antichain in $\Int(\Tam_n)$.
-Conjecture~2.2 ($\xb \leftrightarrow x$ symmetry of $\DD_n$) is not proved in
-this paper; we record as a finite computational observation that the symmetry
-appears to persist inside every fiber of an eight-invariant refinement across
-all $138{,}647$ intervals of $\Tam_1,\dots,\Tam_8$ ($0$ asymmetries).
-The analytical proofs are supplemented by three distinct verification layers:
-(a)~exact zero-float integer verification across all $138{,}647$ intervals for
-$1 \le n \le 8$ (plus the matching-to-$\FG_n$ converse for $n=9,10$);
-(b)~a $50$-digit \texttt{mpmath} numerical cross-check of the Motzkin and
-bivariate generating functions (numerical cross-check only, not a proof of
-exactness); and
-(c)~a pure-\texttt{Init} Lean~4.36.0 formalization checking $32$ audited
-all-$n$ declarations over the $\FG_n$ model (using only standard axioms
-within $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$).
-The tree-to-$\FG_n$ bijection and the combinatorial count of non-crossing
-partial matchings are proved analytically here rather than in Lean.
+coincides with the class
+$\mathcal{F}^{\mathrm{full}}_n = \{(S,T) \in \Int(\Tam_n) : \deg_x = \outdeg(S) \text{ and } \deg_{\xb} = \indeg(T)\}$
+of Proposition~4.8 (which also follows from Chapoton's Lemma~4.3), and we
+establish an explicit bijection $\mathcal{C}_n \cong \NCM(n-1)$ with
+non-crossing partial matchings on $\{0,\dots,n-2\}$. This yields the
+four-variable refinement
+$\sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \binom{n-1}{2k} C_k (x\xb)^{n-1-k}(y\yb)^k$
+and $|\mathcal{C}_n| = M_{n-1}$ (OEIS A001006).
+(3)~The antichain remark following Conjecture~4.7: we prove that
+$\mathcal{C}_n$ is an antichain in $\Int(\Tam_n)$.
+Conjecture~2.2 ($\xb \leftrightarrow x$ symmetry of $\DD_n$) is not proved
+here; extending Chapoton's experimental check of the global symmetry
+through $n=8$, we report that the symmetry holds inside every fiber of an
+eight-invariant refinement across all $138{,}647$ intervals of
+$\Tam_1,\dots,\Tam_8$ ($0$ asymmetries).
+The analytical proofs are accompanied by author-reported computational and
+formal artifacts: a Python script checked syntactically for floating-point
+constructs that reproduces the Hasse-diagram assertions for $1 \le n \le 8$
+and the matching converse for $n=9,10$; a $50$-digit \texttt{mpmath}~1.3.0
+numerical cross-check (not a proof of exactness); and a pure-\texttt{Init}
+Lean~4.36.0 library containing $32$ audited declarations proving the
+stated model-level theorems over $\FG_n$ using only standard axioms within
+$\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.
 \end{abstract}
 
-\section{Introduction and Summary of Results}
+\section{Introduction, Prior Work, and Summary of Results}
 
 Let $n \ge 1$, and let $\Tam_n$ be the Tamari lattice on the set of planar
-binary trees with $n$ internal nodes (so $|\Tam_n| = C_n = \frac{1}{n+1}\binom{2n}{n}$,
-and the Hasse diagram of $\Tam_n$ is $(n-1)$-regular, being the $1$-skeleton
-of the $(n-1)$-dimensional associahedron). We orient covering relations
-$S \lessdot T$ by right rotation:
+binary trees with $n$ internal nodes ($|\Tam_n| = C_n = \frac{1}{n+1}\binom{2n}{n}$).
+We orient covering relations $S \lessdot T$ by right rotation:
 \[
   ((A,B), C) \lessdot (A, (B,C)).
 \]
-Let $\Int(\Tam_n) = \{(S,T) \in \Tam_n \times \Tam_n : S \le T\}$ be the
-interval poset of $\Tam_n$, equipped with the componentwise order
-$(S,T) \le (S',T') \iff S \le S' \text{ and } T \le T'$.
+Every planar binary tree with $n$ internal nodes has $n-1$ internal edges,
+each admitting a unique rotation (either a right rotation if it is a
+left-child edge, or a left rotation if it is a right-child edge); hence the
+undirected Hasse graph of $\Tam_n$ is $(n-1)$-regular (it is also the
+$1$-skeleton of the simple $(n-1)$-dimensional associahedron). Let
+$\Int(\Tam_n) = \{(S,T) \in \Tam_n \times \Tam_n : S \le T\}$ carry the
+componentwise partial order $(S,T) \le (S',T') \iff S \le S' \text{ and } T \le T'$.
 
-Following Chapoton~\cite{Chapoton2018} (we follow the exact numbering of
-arXiv:1711.05027v1 throughout), the four-variable valence polynomial is
+\paragraph{Conventions relative to Chapoton.}
+We follow the theorem and conjecture numbering of Chapoton's preprint
+arXiv:1711.05027v1~\cite{Chapoton2018} (published in
+\emph{Ann.\ Math.\ Blaise Pascal} 25 (2018), no.\ 2, pp.\ 299 to 314,
+DOI~\href{https://doi.org/10.5802/ambp.378}{10.5802/ambp.378}). Note two
+minor convention differences: Chapoton orients rotations in the opposite
+direction (so the right comb is minimal and the left comb maximal), and
+records the full canopy of length $n+1$ including the two forced extremal
+leaves. Horizontally reflecting both trees gives an order-preserving
+identification between the two rotation conventions that preserves all four
+edge-count exponents below, and dropping the two forced extremal letters
+gives the reduced canopy of length $n-1$ used in Section~5.
+
+The four-variable valence polynomial is
 \[
   \DD_n(x,y,\yb,\xb) = \sum_{(S,T) \in \Int(\Tam_n)}
     x^{\deg_x(S,T)} y^{\deg_y(S,T)} \yb^{\deg_{\yb}(S,T)} \xb^{\deg_{\xb}(S,T)},
 \]
-where the four exponents count edges incident to $(S,T)$ in the Hasse diagram
-of $\Int(\Tam_n)$:
+where the exponents count edges incident to $(S,T)$ in the Hasse diagram of
+$\Int(\Tam_n)$:
 \begin{align*}
-  \deg_x(S,T)   &= \#\{S' \in \Tam_n : S \lessdot S' \le T\}, \\
-  \deg_y(S,T)   &= \#\{T' \in \Tam_n : T \lessdot T'\} = \outdeg(T), \\
+  \deg_x(S,T)     &= \#\{S' \in \Tam_n : S \lessdot S' \le T\}, \\
+  \deg_y(S,T)     &= \#\{T' \in \Tam_n : T \lessdot T'\} = \outdeg(T), \\
   \deg_{\yb}(S,T) &= \#\{S' \in \Tam_n : S' \lessdot S\} = \indeg(S), \\
   \deg_{\xb}(S,T) &= \#\{T' \in \Tam_n : S \le T' \lessdot T\}.
 \end{align*}
 In arXiv:1711.05027v1, Chapoton proved a ternary symmetry of
 $\DD_n(x,y,\yb,1)$ (Theorem~2.1), conjectured the global symmetry
 $\DD_n(x,y,\yb,\xb) = \DD_n(\xb,y,\yb,x)$ (Conjecture~2.2, equivalently
-$\DD_n(x,y,\yb,\xb) = \DD_n(x,\yb,y,\xb)$ by self-duality of $\Tam_n$),
-characterized synchronous intervals as those with $\deg_y+\deg_{\yb}=n-1$
-(Theorem~2.3), proved $\deg_x+\deg_y+\deg_{\yb} \ge n-1$ via functional
-equations (Proposition~4.4), and stated three open claims in Section~4.1:
+$\DD_n(x,y,\yb,\xb) = \DD_n(x,\yb,y,\xb)$ by self-duality of $\Tam_n$, and
+checked it experimentally through $n=8$), characterized synchronous intervals
+as those with $\deg_y+\deg_{\yb}=n-1$ (Theorem~2.3), established the
+general finite-poset fact that $\deg_x = 0 \iff \deg_{\xb} = 0 \iff S = T$
+(Lemma~4.1), noted the upper bounds
+$\deg_x+\deg_{\yb},\, \deg_{\xb}+\deg_y,\, \deg_x+\deg_y,\, \deg_{\xb}+\deg_{\yb},\, \deg_y+\deg_{\yb} \le n-1$
+(Lemma~4.3), and proved $\deg_x+\deg_y+\deg_{\yb} \ge n-1$ via functional
+equations (Proposition~4.4). In Section~4.1 he recorded three statements:
 \begin{itemize}
   \item \textbf{Conjecture~4.6:} The only intervals of degree $n-1$ in
     $(x,y,\yb,\xb)$ are the simple intervals $(S,S)$.
   \item \textbf{Conjecture~4.7:} The number of intervals of degree $n-1$ in
     $(x,y)$ and degree $n-1$ in $(\xb,\yb)$ is the Motzkin number $M_{n-1}$
-    (OEIS A001006, with $M_0=1, M_1=1, M_2=2, M_3=4, M_4=9,\dots$).
+    (OEIS A001006, with $M_0=1$, $M_1=1$, $M_2=2$, $M_3=4$, $M_4=9,\dots$).
   \item \textbf{Antichain remark (after Conjecture~4.7):} The subset
     $\mathcal{C}_n$ in Conjecture~4.7 appears to induce an antichain in
     $\Int(\Tam_n)$.
 \end{itemize}
 Immediately after Conjecture~4.7, Proposition~4.8 states that the number of
 intervals of degree $n-1$ in $(x,\yb)$ and degree $n-1$ in $(\xb,y)$ is a
-Motzkin number, noting that it is equivalent to Conjecture~4.7 modulo
+Motzkin number, noting its equivalence to Conjecture~4.7 modulo
 Conjecture~2.2.
 
-\subsection*{Main results}
-We resolve Conjecture~4.6, Conjecture~4.7, and the antichain remark
-unconditionally for all $n \ge 1$, without assuming Conjecture~2.2 or invoking
-generating-function elimination. Specifically:
+\paragraph{Relation to prior encodings and to Chapoton's lemmas.}
+The pair encoding $\FG_n$ defined in Section~2 is \emph{not} claimed as a
+new characterization of Tamari intervals: under the elementary shift
+\[
+  u_{i+1} = f(i) - i, \qquad v_{j+1} = j - g(j),
+\]
+the conditions (R1), (R2), (L1), (L2), and (C) coincide with the compatible
+Tamari and dual Tamari interval diagrams introduced by Combe~\cite{Combe2019a}
+(see also the subtree-size interpretation and recursive reconstruction in
+Combe~\cite{Combe2019b}), building on the interval-poset characterization of
+Ch\^atel and Pons~\cite{ChatelPons2015}.
+
+We also note explicitly which parts of Conjectures~4.6 and~4.7 already
+follow from results inside Chapoton~\cite{Chapoton2018}:
+\begin{itemize}
+  \item Combining Chapoton's Proposition~4.4
+    ($\deg_x+\deg_y+\deg_{\yb} \ge n-1$) with Lemma~4.1
+    ($\deg_{\xb} \ge 1$ whenever $S < T$) already implies
+    $\deg_x+\deg_y+\deg_{\yb}+\deg_{\xb} \ge n$ for $S < T$, and hence
+    Conjecture~4.6. Our contribution in Section~3 is a direct combinatorial
+    derivation via singleton blocking witnesses (bypassing generating
+    functions) together with a sharpness construction attaining total degree
+    $n$ for every $n \ge 2$.
+  \item Combining Chapoton's four upper bounds in Lemma~4.3
+    ($\deg_x+\deg_y \le n-1$, $\deg_{\xb}+\deg_{\yb} \le n-1$,
+    $\deg_x+\deg_{\yb} \le n-1$, and $\deg_{\xb}+\deg_y \le n-1$)
+    already shows that both simultaneous equality systems in Conjecture~4.7
+    and Proposition~4.8 are equivalent to
+    $\deg_x+\deg_y+\deg_{\yb}+\deg_{\xb} = 2(n-1)$, giving
+    $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$ independently of
+    Conjecture~2.2. Our main new contributions in Section~4 are the explicit
+    bijection $\mathcal{C}_n \cong \NCM(n-1)$ with non-crossing partial
+    matchings on $\{0,\dots,n-2\}$, the resulting refined four-variable
+    polynomial, and the structural proof of the antichain property.
+\end{itemize}
+(We also note that recent poster announcements on symmetries of $\DD_n$
+exist in the combinatorics literature; the results proved here rely only on
+elementary arguments presented in full below.)
+
+\paragraph{Overview of results.}
 \begin{enumerate}
-  \item \textbf{Theorem~\ref{thm:fg} (Interval encoding).}
-    $\Int(\Tam_n)$ is in explicit bijection with the set $\FG_n$ of pairs
-    $(f,g)$ of functions $\{0,\dots,n-1\} \to \{0,\dots,n-1\}$ satisfying
-    the non-crossing right-interval axioms (R1) and (R2), left-interval axioms
-    (L1) and (L2), and compatibility (C), with closed-form formulas for all four
-    exponents $(\deg_x,\deg_y,\deg_{\yb},\deg_{\xb})$ and a direct proof of
-    $\deg_y+\deg_{\yb} \le n-1$.
-  \item \textbf{Theorem~\ref{thm:c46} (Proof of Conjecture~4.6).}
-    For every $(S,T) \in \Int(\Tam_n)$, the blocking witness sets of active
-    indices are pairwise disjoint inside $\supp(g)$ (and dually inside
-    $\supp(f)$). Consequently $\deg_x+\deg_y+\deg_{\yb} \ge n-1$ and
-    $\deg_{\xb}+\deg_y+\deg_{\yb} \ge n-1$, so
-    $\deg_x+\deg_y+\deg_{\yb}+\deg_{\xb} \ge n-1$ with equality if and only
-    if $S=T$. Moreover, for $n \ge 2$ and $S < T$, the total degree is at
-    least $n$, and this bound is sharp.
-  \item \textbf{Theorem~\ref{thm:c47} (Proof of Conjecture~4.7 and set equality with Proposition~4.8).}
-    Let $\mathcal{C}_n = \{I \in \Int(\Tam_n) : \deg_x+\deg_y = \deg_{\xb}+\deg_{\yb} = n-1\}$
-    and $\mathcal{F}^{\mathrm{full}}_n = \{(S,T) \in \Int(\Tam_n) : \deg_x = \outdeg(S) \text{ and } \deg_{\xb} = \indeg(T)\}$.
-    Then $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$ unconditionally,
-    and $\mathcal{C}_n$ is in explicit bijection with the set $\NCM(n-1)$ of
-    non-crossing partial matchings on $\{0,\dots,n-2\}$. In particular,
-    \[
-      \sum_{I \in \mathcal{C}_n} x^{\deg_x(I)} y^{\deg_y(I)} \yb^{\deg_{\yb}(I)} \xb^{\deg_{\xb}(I)}
-      = \sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \binom{n-1}{2k} C_k \, (x\xb)^{n-1-k}(y\yb)^k,
-    \]
-    and evaluating at $x=y=\yb=\xb=1$ yields $|\mathcal{C}_n| = M_{n-1}$.
-  \item \textbf{Theorem~\ref{thm:antichain} (Proof of the antichain remark).}
-    For all $n \ge 1$, the set $\mathcal{C}_n$ is an antichain in
-    $\Int(\Tam_n)$.
+  \item \textbf{Theorem~\ref{thm:fg}:} Valence formulas for all four
+    exponents $(\deg_x,\deg_y,\deg_{\yb},\deg_{\xb})$ in the endpoint
+    coordinates $(f,g) \in \FG_n$, including the direct proof of
+    $\deg_y+\deg_{\yb} \le n-1$ from compatibility.
+  \item \textbf{Theorem~\ref{thm:c46} (Conjecture~4.6):} Singleton
+    blocking-witness characterization and disjointness within each family,
+    direct proof of $\deg_x+\deg_y+\deg_{\yb} \ge n-1$ and
+    $\deg_{\xb}+\deg_y+\deg_{\yb} \ge n-1$, equality characterization
+    $\deg_{\mathrm{tot}} = n-1 \iff S=T$, and sharpness of the lower bound
+    $n$ over non-trivial intervals $S < T$ for each $n \ge 2$.
+  \item \textbf{Theorem~\ref{thm:c47} (Conjecture~4.7 and refinement):}
+    Unconditional proof of $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$,
+    explicit bijection $\mathcal{C}_n \cong \NCM(n-1)$, refined polynomial
+    $\sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \binom{n-1}{2k} C_k (x\xb)^{n-1-k}(y\yb)^k$,
+    and self-contained deduction of $|\mathcal{C}_n| = M_{n-1}$.
+  \item \textbf{Theorem~\ref{thm:antichain} (Antichain remark):}
+    $\mathcal{C}_n$ is an antichain in $\Int(\Tam_n)$ for all $n \ge 1$.
 \end{enumerate}
 
-\subsection*{Scope of verification}
-To maintain strict separation of proof and computation:
-\begin{itemize}
-  \item \textbf{Purely analytical proofs:} Theorems~\ref{thm:fg},
-    \ref{thm:c46}, \ref{thm:c47}, and~\ref{thm:antichain} are completely
-    self-contained analytical proofs valid for all $n \ge 1$.
-  \item \textbf{Formal proof (Lean~4.36.0, pure \texttt{Init}):}
-    \texttt{lean/TamariValence.lean} formally proves the $\FG_n$-level theorems
-    for all $n \ge 1$: exact active-set cardinalities, $\deg_y+\deg_{\yb} \le n-1$,
-    blocking-witness disjointness, $\deg_x+\deg_y+\deg_{\yb} \ge n-1$,
-    $\deg_{\xb}+\deg_y+\deg_{\yb} \ge n-1$, the $\FG_n$ form of Conjecture~4.6,
-    the set equality $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$, both
-    directions of the correspondence between $\mathcal{C}_n$ and $\NCM(n-1)$,
-    and the antichain theorem. It does \emph{not} formalize the bijection
-    between planar binary trees and valid functions $f$ or $g$, nor the
-    classical binomial enumeration $|\NCM(m)| = \sum_k \binom{m}{2k} C_k = M_m$.
-  \item \textbf{Exact finite integer verification:}
-    \texttt{scripts/verify\_zero\_float.py} (AST-audited zero-float) checks
-    all assertions directly on the Hasse diagram of $\Int(\Tam_n)$ for
-    $1 \le n \le 8$ ($138{,}647$ intervals total), the matching-to-$\FG_n$
-    converse for $n=9,10$, and the eight-invariant fiber symmetry observation
-    for Conjecture~2.2 for $1 \le n \le 8$.
-  \item \textbf{High-precision numerical cross-check:}
-    \texttt{scripts/hp\_check.py} evaluates the Motzkin and bivariate
-    generating functions at $50$ decimal digits with \texttt{mpmath}. This is
-    a numerical cross-check only and does not prove exact identities.
-\end{itemize}
-
-\section{Non-Crossing Interval Encoding of \texorpdfstring{$\Int(\Tam_n)$}{Int(Tam\_n)}}
+\section{Endpoint Coordinates for Tamari Interval Diagrams}
 
 Index the $n$ internal nodes of a planar binary tree $T \in \Tam_n$ by
 $\{0,1,\dots,n-1\}$ in inorder (left subtree, then root, then right subtree).
@@ -221,12 +241,12 @@ nodes in the left and right subtrees of $i$, respectively, and define
   f_T(i) = i + r_T(i), \qquad g_T(j) = j - \ell_T(j).
 \]
 Thus the subtree rooted at node $i$ has inorder interval $[g_T(i), f_T(i)]$,
-its left subtree has interval $[g_T(i), i-1]$, and its right subtree has
-interval $[i+1, f_T(i)]$.
+its left subtree occupies $[g_T(i), i-1]$, and its right subtree occupies
+$[i+1, f_T(i)]$.
 
-\begin{definition}
-Let $n \ge 1$. A pair $(f,g)$ of functions $f,g : \{0,\dots,n-1\} \to \{0,\dots,n-1\}$
-belongs to $\FG_n$ if it satisfies:
+\begin{definition}[Compatible endpoint pairs, cf.~\cite{Combe2019a,Combe2019b}]
+Let $n \ge 1$. A pair $(f,g)$ of functions
+$f,g : \{0,\dots,n-1\} \to \{0,\dots,n-1\}$ belongs to $\FG_n$ if:
 \begin{enumerate}
   \item[(R1)] $i \le f(i) < n$ for all $0 \le i < n$;
   \item[(R2)] $i < b \le f(i) \implies f(b) \le f(i)$ for all $0 \le i,b < n$;
@@ -238,99 +258,134 @@ belongs to $\FG_n$ if it satisfies:
 
 For $(f,g) \in \FG_n$, define the supports
 \[
-  \supp(f) = \{i \in \{0,\dots,n-1\} : i < f(i)\}, \qquad
-  \supp(g) = \{j \in \{0,\dots,n-1\} : g(j) < j\},
+  \supp(f) = \{i \in \{0,\dots,n-1\} : i < f(i)\} \subseteq \{0,\dots,n-2\},
+\]
+\[
+  \supp(g) = \{j \in \{0,\dots,n-1\} : g(j) < j\} \subseteq \{1,\dots,n-1\},
 \]
 and the active index sets
 \begin{align*}
   \act(f) &= \{i \in \{0,\dots,n-1\} : f(i)+1 < n \text{ and } \forall a < i,\ f(a) \ne f(i)\}, \\
   \act(g) &= \{j \in \{0,\dots,n-1\} : g(j) > 0 \text{ and } \forall b \in (j,n),\ g(b) \ne g(j)\}.
 \end{align*}
-An index $i \in \act(f)$ is \emph{blocked} if there exists
-$k \in [f(i)+1, f(f(i)+1)]$ with $g(k) \le i$, and \emph{passing} otherwise;
-write $\bad(f)$ and $\pass(f)$ for these subsets of $\act(f)$. Dually,
-$j \in \act(g)$ is \emph{blocked} if there exists $k \in [g(g(j)-1), g(j)-1]$
-with $j \le f(k)$, and \emph{passing} otherwise; write $\bad(g)$ and $\pass(g)$.
+Notice that for $i \in \act(f)$ the index $p_i := f(i)+1$ lies in
+$\{i+1,\dots,n-1\}$, and for $j \in \act(g)$ the index $q_j := g(j)-1$ lies
+in $\{0,\dots,j-1\}$. For every $i \in \act(f)$ and $j \in \act(g)$, define
+the blocking witness sets
+\begin{align*}
+  W_i(f,g)  &= \{k \in [p_i, f(p_i)] : g(k) \le i\}, \\
+  W'_j(f,g) &= \{k \in [g(q_j), q_j] : j \le f(k)\}.
+\end{align*}
+Write $\bad(f,g) = \{i \in \act(f) : W_i(f,g) \ne \emptyset\}$ and
+$\pass(f,g) = \act(f) \setminus \bad(f,g)$, and dually
+$\bad'(f,g) = \{j \in \act(g) : W'_j(f,g) \ne \emptyset\}$ and
+$\pass'(f,g) = \act(g) \setminus \bad'(f,g)$.
 
-\begin{lemma}[Tree characterization and Tamari order]
+\begin{lemma}[Tree characterization, active children, and Tamari order]
 \label{lem:trees}
 The map $T \mapsto f_T$ is a bijection from $\Tam_n$ onto functions
-$f:\{0,\dots,n-1\} \to \{0,\dots,n-1\}$ satisfying (R1) and (R2). Dually,
+$f : \{0,\dots,n-1\} \to \{0,\dots,n-1\}$ satisfying (R1) and (R2). Dually,
 $T \mapsto g_T$ is a bijection from $\Tam_n$ onto functions satisfying (L1)
-and (L2). Moreover, for $S,T \in \Tam_n$:
+and (L2). Furthermore:
 \begin{enumerate}
-  \item $S \le T$ in $\Tam_n$ if and only if $f_S(i) \le f_T(i)$ for all $i$,
-    equivalently $g_T(j) \le g_S(j)$ for all $j$.
-  \item For all $0 \le i < j < n$, $j \le f_T(i)$ if and only if
-    $g_T(k) > i$ for every $k \in (i,j]$.
-  \item $S \le T$ if and only if $(f_S, g_T)$ satisfies condition (C).
+  \item For every $S \in \Tam_n$, $\act(f_S)$ is precisely the set of internal
+    left children in $S$ (each $i \in \act(f_S)$ has parent $f_S(i)+1$).
+    Dually, for every $T \in \Tam_n$, $\act(g_T)$ is precisely the set of
+    internal right children in $T$ (each $j \in \act(g_T)$ has parent
+    $g_T(j)-1$).
+  \item For all $S,T \in \Tam_n$,
+    \[
+      S \le T \iff (\forall i,\ f_S(i) \le f_T(i)) \iff (\forall j,\ g_S(j) \le g_T(j)).
+    \]
+  \item For all $T \in \Tam_n$ and $0 \le i < j < n$, $j \le f_T(i)$ if and
+    only if $g_T(k) > i$ for every $k \in (i,j]$.
+  \item For all $S,T \in \Tam_n$, $S \le T$ if and only if $(f_S, g_T)$
+    satisfies condition~(C).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Given $f$ satisfying (R1) and (R2), we reconstruct a unique binary tree on any
-contiguous interval $[L,R]$ by induction on $R-L$. For $L > R$ the tree is
-empty. Otherwise, we first show that $S_{L,R} := \{i \in [L,R] : f(i) = R\}$
-is nonempty: if $f(L) = R$ then $L \in S_{L,R}$; otherwise $f(L) < R$ by (R1),
-and (R2) ensures that $f$ restricts to $[L,f(L)]$ and $[f(L)+1,R]$, so the
-induction hypothesis on $[f(L)+1,R]$ supplies an element of $S_{L,R}$.
-In any binary tree on $[L,R]$ realizing $f$, the root $r$ satisfies $f(r) = R$,
-and every $a \in [L,r-1]$ lies in the left subtree of $r$, so $f(a) \le r-1 < R$;
-hence $r$ must equal $\min S_{L,R}$. Conversely, setting $r = \min S_{L,R}$,
-every $i \in [L,r-1]$ satisfies $f(i) \le r-1$ (for if $f(i) \ge r$, then (R2)
-on $i < r \le f(i)$ gives $f(r) \le f(i)$, forcing $f(i) = R$ and contradicting
-minimality of $r$), and every $i \in [r+1,R]$ satisfies $f(i) \le R$ by (R1).
-Thus (R1) and (R2) hold on both $[L,r-1]$ and $[r+1,R]$, and induction gives a
-unique binary tree $T$ on $[L,R]$ with $f_T = f$. The proof for $g_T$ is
-identical by left-right reversal.
+For any tree $T \in \Tam_n$, $f_T$ satisfies (R1) by definition, and (R2)
+follows from subtree containment: if $i < b \le f_T(i)$, then $b$ lies in the
+right subtree of $i$, so the subtree of $b$ is contained in $[i+1, f_T(i)]$
+and thus $f_T(b) \le f_T(i)$.
 
-For (1), under a right rotation $((A,B),C) \lessdot (A,(B,C))$ with
+Conversely, given $f$ satisfying (R1) and (R2), we prove by induction on
+$R - L$ that for every interval $[L,R]$ (including empty intervals $L > R$)
+satisfying the local invariant
+\begin{equation}
+\label{eq:local-inv}
+  L \le i \le f(i) \le R \qquad \text{for all } L \le i \le R,
+\end{equation}
+there is a unique planar binary tree on the inorder set $[L,R]$ whose
+right-endpoint function equals $f|_{[L,R]}$. For $L > R$ the unique tree is
+empty. For $L \le R$, \eqref{eq:local-inv} at $i=R$ gives $f(R)=R$, so the
+set $S_{L,R} = \{i \in [L,R] : f(i) = R\}$ is nonempty. In any binary tree
+realizing $f|_{[L,R]}$, the root $r$ satisfies $f(r)=R$, and every
+$a \in [L,r-1]$ lies in the left subtree of $r$, so $f(a) \le r-1 < R$; thus
+$r$ must equal $\min S_{L,R}$. Conversely, setting $r = \min S_{L,R}$, every
+$i \in [L,r-1]$ satisfies $f(i) \le r-1$ (if $f(i) \ge r$, then (R2) on
+$i < r \le f(i)$ gives $R = f(r) \le f(i) \le R$, forcing $f(i)=R$ and
+contradicting minimality of $r$), and every $i \in [r+1,R]$ satisfies
+$i \le f(i) \le R$ by~\eqref{eq:local-inv}. Hence both $[L,r-1]$ and
+$[r+1,R]$ satisfy~\eqref{eq:local-inv} (and (R2)), so induction yields a
+unique binary tree realizing $f|_{[L,R]}$. Applying this to $[0,n-1]$ gives
+the bijection $T \mapsto f_T$. The bijection $T \mapsto g_T$ follows by
+horizontal reflection (sending $i \mapsto n-1-i$ and $f(i) \mapsto n-1-g(n-1-i)$).
+
+For (1), if $i$ is the left child of $p$ in $S$, its subtree ends at $p-1$,
+so $f_S(i)=p-1 < n-1$; if some $a < i$ satisfied $f_S(a)=f_S(i)$, then
+$a < i \le f_S(a)$ would make $a$ a proper ancestor of $i$ strictly inside
+the left subtree of $p$ (impossible since $i$ is the root of that subtree).
+Conversely, if $i \in \act(f_S)$, then $f_S(i) < n-1$ rules out $i$ being the
+root, and $i$ cannot be the right child of any $q < i$ (since then
+$f_S(q)=f_S(i)$, contradicting $i \in \act(f_S)$). Thus $i$ is a left child,
+and its parent is $f_S(i)+1$. The assertion for $\act(g_T)$ is dual by
+horizontal reflection.
+
+For (2), under a right rotation $((A,B),C) \lessdot (A,(B,C))$ with
 $i = \mathrm{root}(A,B)$ and $p = \mathrm{root}((A,B),C)$, the only subtree
 whose maximum inorder index changes is that of $i$, where $f(i)$ increases from
 $p-1$ to $f(p)$; all other values of $f$ are unchanged. Hence $S \le T$
-implies $f_S(i) \le f_T(i)$ for all $i$. Conversely, suppose $f_S \le f_T$
-pointwise and $S \ne T$. Among all indices $i$ with $f_S(i) < f_T(i)$, choose
-one maximizing $f_S(i)$, and among those, minimizing $i$. Since
-$f_S(i) + 1 \le f_T(i) < n$, set $p = f_S(i) + 1$. We claim $i \in \act(f_S)$:
-if there existed $a < i$ with $f_S(a) = f_S(i)$, then
+implies $f_S \le f_T$ pointwise. Conversely, suppose $f_S \le f_T$ pointwise
+and $S \ne T$. Among all indices $i$ with $f_S(i) < f_T(i)$, choose one
+maximizing $f_S(i)$, and among those, minimizing $i$. Set $p = f_S(i)+1 \le f_T(i) < n$.
+If there existed $a < i$ with $f_S(a)=f_S(i)$, then
 $a < i \le f_S(i) = f_S(a) \le f_T(a)$, so (R2) for $T$ would yield
 $f_T(i) \le f_T(a)$ and hence $f_S(a) = f_S(i) < f_T(i) \le f_T(a)$,
-contradicting minimality of $i$. Thus $i$ is the left child of $p$ in $S$
-(verified independently in Theorem~\ref{thm:fg}(1) below, whose proof uses only
-the tree bijection). Rotating $(i,p)$ gives $S' \gtrdot S$ with
-$f_{S'}(i) = f_S(p)$ and $f_{S'}(k) = f_S(k)$ for $k \ne i$. Since
-$i < p \le f_T(i)$, (R2) for $T$ gives $f_T(p) \le f_T(i)$; since
-$f_S(p) \ge p > f_S(i)$, maximality of $f_S(i)$ implies $f_S(p) = f_T(p)$.
-Therefore $f_{S'}(i) = f_T(p) \le f_T(i)$, so $f_{S'} \le f_T$ with strictly
-smaller $\sum_k (f_T(k) - f_S(k))$. By induction, $S \le T$. The claim for $g$
-is dual.
+contradicting minimality of $i$. Thus $i \in \act(f_S)$, so by~(1) node $i$
+is the left child of $p$ in $S$. Rotating $(i,p)$ gives $S' \gtrdot S$ with
+$f_{S'}(i)=f_S(p)$ and $f_{S'}(k)=f_S(k)$ for $k \ne i$. Because
+$i < p \le f_T(i)$, (R2) for $T$ gives $f_T(p) \le f_T(i)$; because
+$f_S(p) \ge p > f_S(i)$, maximality of $f_S(i)$ forces $f_S(p)=f_T(p)$.
+Thus $f_{S'}(i)=f_T(p) \le f_T(i)$, so $f_{S'} \le f_T$ with strictly smaller
+$\sum_k (f_T(k)-f_S(k))$, and induction yields $S \le T$. For the $g$-coordinate,
+horizontal reflection sends $T \mapsto T^{\mathrm{rev}}$ with
+$f_{T^{\mathrm{rev}}}(i) = n-1-g_T(n-1-i)$ and reverses the Tamari order;
+thus $S \le T \iff T^{\mathrm{rev}} \le S^{\mathrm{rev}} \iff f_{T^{\mathrm{rev}}} \le f_{S^{\mathrm{rev}}} \iff g_S \le g_T$.
 
-For (2), if $j \le f_T(i)$ with $i < j$, then every $k \in (i,j]$ lies in the
-right subtree of $i$, whose inorder interval is $[i+1, f_T(i)]$, so the
-entire subtree of $k$ lies in $[i+1, f_T(i)]$ and hence $g_T(k) \ge i+1 > i$.
+For (3), if $j \le f_T(i)$ with $i < j$, then every $k \in (i,j]$ lies in the
+right subtree of $i$ (interval $[i+1, f_T(i)]$), so $g_T(k) \ge i+1 > i$.
 Conversely, if $j > f_T(i)$, let $w$ be the lowest common ancestor of $i$ and
-$j$ in $T$. Since $i < j$ in inorder, $i$ lies in the left subtree of $w$ and
-$w \le j$ (with $w > i$), so $w \in (i,j]$ and $g_T(w) \le i$.
+$j$ in $T$. By inorder numbering, $i$ lies in the left subtree of $w$ and
+$i < w \le j$ (allowing $w=j$), giving $w \in (i,j]$ and $g_T(w) \le i$.
 
-For (3), if $S \le T$ and $i < j \le f_S(i)$, then $j \le f_T(i)$ by (1), so
-$g_T(j) > i$ by (2). Conversely, if (C) holds, then for every $i$ and every
-$k \in (i, f_S(i)]$ we have $g_T(k) > i$; by (2) applied to $j = f_S(i)$ (when
-$f_S(i) > i$), this gives $f_S(i) \le f_T(i)$, so $S \le T$ by (1).
+For (4), if $S \le T$ and $i < j \le f_S(i)$, then $j \le f_T(i)$ by~(2),
+so $g_T(j) > i$ by~(3). Conversely, if (C) holds, then for every $i$ with
+$f_S(i) > i$ and every $k \in (i, f_S(i)]$ we have $g_T(k) > i$; by~(3)
+applied to $j = f_S(i)$, this yields $f_S(i) \le f_T(i)$, so $S \le T$ by~(2).
 \end{proof}
 
-\begin{theorem}[Interval encoding and exact valence formulas]
+\begin{theorem}[Valence formulas in $\FG_n$]
 \label{thm:fg}
 The map $(S,T) \mapsto (f_S, g_T)$ is a bijection $\Int(\Tam_n) \xrightarrow{\sim} \FG_n$.
-Moreover, for every $(S,T) \in \Int(\Tam_n)$ with $(f,g) = (f_S,g_T)$:
+For every $(S,T) \in \Int(\Tam_n)$ with $(f,g) = (f_S,g_T)$:
 \begin{enumerate}
-  \item $\act(f)$ is precisely the set of left children in $S$ (each $i \in \act(f)$
-    has left-parent $p = f(i)+1$), and $\act(g)$ is precisely the set of right
-    children in $T$ (each $j \in \act(g)$ has right-parent $q = g(j)-1$).
   \item $|\act(f)| + |\supp(f)| = n - 1$ and $|\act(g)| + |\supp(g)| = n - 1$.
-  \item The four valence exponents are given by
+  \item The four valence exponents are
     \begin{align*}
-      \deg_x(S,T) &= |\pass(f)|, & \deg_y(S,T) &= |\supp(g)|, \\
-      \deg_{\yb}(S,T) &= |\supp(f)|, & \deg_{\xb}(S,T) &= |\pass(g)|.
+      \deg_x(S,T) &= |\pass(f,g)|, & \deg_y(S,T) &= |\supp(g)|, \\
+      \deg_{\yb}(S,T) &= |\supp(f)|, & \deg_{\xb}(S,T) &= |\pass'(f,g)|.
     \end{align*}
   \item $\deg_x + \deg_{\yb} \le n-1$, $\deg_{\xb} + \deg_y \le n-1$, and
     $\deg_y + \deg_{\yb} \le n-1$.
@@ -338,152 +393,139 @@ Moreover, for every $(S,T) \in \Int(\Tam_n)$ with $(f,g) = (f_S,g_T)$:
 \end{theorem}
 
 \begin{proof}
-Bijectivity follows immediately from Lemma~\ref{lem:trees}.
+Bijectivity follows from Lemma~\ref{lem:trees}.
 
-For (1), if $i$ is the left child of $p$ in $S$, its subtree ends at $p-1$,
-so $f(i) = p-1 < n-1$; any $a < i$ with $f(a) = f(i)$ would have $i$ in its
-right subtree (since $a < i \le f(a)$), so $a$ would be a proper ancestor of
-$i$ strictly below $p$, impossible because $f(a) = p-1$ and $i$ is the root of
-$p$'s left subtree. Conversely, if $i \in \act(f)$ and $p = f(i)+1 < n$, then
-$i$ is not the root (as $f(i) < n-1$) and cannot be a right child of any $q < i$
-(as then $f(q) = f(i)$, contradicting $i \in \act(f)$), so $i$ is a left child;
-its parent must be $f(i)+1 = p$. The statement for $\act(g)$ is dual.
+For (1), if $v \in \supp(f)$, then $v$ is not in the image of $f$: if
+$f(a)=v$, then $a \le v$ by (R1); $a=v$ contradicts $f(v)>v$, and $a<v$
+gives $f(v) \le f(a) = v$ by (R2), again a contradiction. Conversely, if
+$v \in \{0,\dots,n-2\}$ satisfies $f(v)=v$, then $v$ lies in the image of $f$.
+Hence $i \mapsto f(i)$ maps $\act(f)$ bijectively onto
+$\{v \in \{0,\dots,n-2\} : f(v)=v\}$, with inverse $v \mapsto \min f^{-1}(v)$.
+Since this fixed-point set and $\supp(f)$ partition $\{0,\dots,n-2\}$, we
+obtain $|\act(f)| + |\supp(f)| = n-1$. The proof for $g$ is dual on
+$\{1,\dots,n-1\}$ (with inverse $v \mapsto \max g^{-1}(v)$).
 
-For (2), we give the direct fixed-point proof (formalized verbatim in Lean).
-If $v \in \supp(f)$, then $v$ is not in the image of $f$: if $f(a) = v$, then
-$a \le v$ by (R1); $a = v$ contradicts $f(v) > v$, and $a < v$ gives
-$f(v) \le f(a) = v$ by (R2), again a contradiction. Conversely, if
-$v \in \{0,\dots,n-2\}$ satisfies $f(v) = v$, then $v$ lies in the image of
-$f$. Thus $i \mapsto f(i)$ defines a bijection from $\act(f)$ onto
-$\{v \in \{0,\dots,n-2\} : f(v) = v\}$ (with inverse
-$v \mapsto \min f^{-1}(v)$). Since this fixed-point set and $\supp(f)$
-partition $\{0,\dots,n-2\}$, we get $|\act(f)| + |\supp(f)| = n-1$. The proof
-for $g$ is dual on $\{1,\dots,n-1\}$.
+For (2), a node $i$ has a nonempty right subtree in $S$ iff $f(i) > i$, so
+$\deg_{\yb}(S,T) = \indeg(S) = |\supp(f)|$; dually,
+$\deg_y(S,T) = \outdeg(T) = |\supp(g)|$. By Lemma~\ref{lem:trees}(1), the
+upper covers $S' \gtrdot S$ correspond bijectively to $i \in \act(f)$ (with
+parent $p_i = f(i)+1$), each changing $f(i)$ to $f(p_i)$ and leaving all
+other values unchanged. By Lemma~\ref{lem:trees}(3) and~(4), $S' \le T$ iff
+$g(k) > i$ for all $k \in (i, f(p_i)]$. Since $S \le T$ already ensures
+$g(k) > i$ for all $k \in (i, p_i-1]$, this simplifies to
+$g(k) > i$ for all $k \in [p_i, f(p_i)]$, i.e.\ $W_i(f,g) = \emptyset$.
+Hence $\deg_x(S,T) = |\pass(f,g)|$, and dually
+$\deg_{\xb}(S,T) = |\pass'(f,g)|$.
 
-For (3), a node $i$ has a nonempty right subtree in $S$ iff $f(i) > i$, so
-$\indeg(S) = |\supp(f)|$, giving $\deg_{\yb}(S,T) = |\supp(f)|$; dually,
-$\deg_y(S,T) = \outdeg(T) = |\supp(g)|$. An upper cover $S' \gtrdot S$ is
-obtained by rotating the left edge $(i,p)$ for a unique $i \in \act(f)$ with
-$p = f(i)+1$, changing $f(i)$ to $f(p)$ and leaving all other values unchanged.
-By Lemma~\ref{lem:trees}(2) and~(3), $S' \le T$ holds iff $g(k) > i$ for all
-$k \in (i, f(p)]$. Since $S \le T$ already gives $g(k) > i$ for all
-$k \in (i, p-1]$, we have $S' \le T \iff \forall k \in [p, f(p)],\ g(k) > i$,
-i.e.\ $i \in \pass(f)$. Thus $\deg_x(S,T) = |\pass(f)|$, and dually
-$\deg_{\xb}(S,T) = |\pass(g)|$.
-
-For (4), $\deg_x + \deg_{\yb} = |\pass(f)| + |\supp(f)| \le |\act(f)| + |\supp(f)| = n-1$,
+For (3), $\deg_x + \deg_{\yb} = |\pass(f,g)| + |\supp(f)| \le |\act(f)| + |\supp(f)| = n-1$,
 and dually $\deg_{\xb} + \deg_y \le n-1$. For $\deg_y + \deg_{\yb} \le n-1$,
-take any $i \in \supp(f)$. Then $f(i) \ge i+1$, so compatibility (C) applied to
-$(i, i+1)$ yields $g(i+1) > i$, hence $g(i+1) = i+1$ by (L1). Therefore
-$i \mapsto i+1$ injects $\supp(f)$ into $\{j \in \{1,\dots,n-1\} : g(j) = j\}$,
-the complement of $\supp(g)$ in $\{1,\dots,n-1\}$. Hence
-$|\supp(f)| + |\supp(g)| \le n-1$.
+every $i \in \supp(f)$ satisfies $f(i) \ge i+1$, so compatibility (C) on
+$(i,i+1)$ gives $g(i+1) > i$, hence $g(i+1)=i+1$ by (L1). Thus $i \mapsto i+1$
+injects $\supp(f)$ into $\{j \in \{1,\dots,n-1\} : g(j)=j\}$, the complement
+of $\supp(g)$ in $\{1,\dots,n-1\}$, giving $|\supp(f)| + |\supp(g)| \le n-1$.
 \end{proof}
 
-\section{Proof of Chapoton's Conjecture~4.6 (Degree Minimality)}
+\section{Singleton Blocking Witnesses and Conjecture~4.6}
 
-For each blocked active index $i \in \bad(f)$, let $p_i = f(i)+1$ and define
-its blocking witness set
-\[
-  W_i(f,g) = \{k \in [p_i, f(p_i)] : g(k) \le i\}.
-\]
-By definition of $\bad(f)$, $W_i(f,g)$ is nonempty. Notice that every
-$k \in W_i(f,g)$ satisfies $g(k) \le i < f(i)+1 = p_i \le k$, so $g(k) < k$
-and hence $W_i(f,g) \subseteq \supp(g)$.
-
-\begin{lemma}[Disjointness of blocking witness sets]
+\begin{lemma}[Singleton characterization and disjointness of witness sets]
 \label{lem:disjoint}
-Let $(f,g) \in \FG_n$. For any two distinct indices $i_1 < i_2$ in $\act(f)$,
-$W_{i_1}(f,g) \cap W_{i_2}(f,g) = \emptyset$. Dually, for any two distinct
-indices $j_1 < j_2$ in $\act(g)$, the dual blocking witness sets
-$W'_j(f,g) = \{k \in [g(g(j)-1), g(j)-1] : j \le f(k)\}$ are pairwise disjoint
-subsets of $\supp(f)$.
+Let $(f,g) \in \FG_n$.
+\begin{enumerate}
+  \item For every $i \in \act(f)$, setting $p_i = f(i)+1$,
+    \[
+      W_i(f,g) = \begin{cases} \{p_i\} & \text{if } g(p_i) \le i, \\ \emptyset & \text{otherwise.} \end{cases}
+    \]
+    Moreover, $W_i(f,g) \subseteq \supp(g)$, and the sets
+    $\{W_i(f,g)\}_{i \in \act(f)}$ are pairwise disjoint.
+  \item Dually, for every $j \in \act(g)$, setting $q_j = g(j)-1$,
+    \[
+      W'_j(f,g) = \begin{cases} \{q_j\} & \text{if } j \le f(q_j), \\ \emptyset & \text{otherwise.} \end{cases}
+    \]
+    Moreover, $W'_j(f,g) \subseteq \supp(f)$, and the sets
+    $\{W'_j(f,g)\}_{j \in \act(g)}$ are pairwise disjoint.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Suppose for contradiction that $k \in W_{i_1}(f,g) \cap W_{i_2}(f,g)$. Let
-$p_1 = f(i_1)+1$ and $p_2 = f(i_2)+1$. Since $i_1, i_2 \in \act(f)$ and
-$i_1 < i_2$, we have $f(i_1) \ne f(i_2)$. We consider two cases:
-\begin{itemize}
-  \item \emph{Case 1: $i_2 \le f(i_1)$.} By (R2), $f(i_2) \le f(i_1)$, and
-    since $f(i_1) \ne f(i_2)$ we obtain $p_2 = f(i_2)+1 \le f(i_1)$. Because
-    $i_1 < i_2 \le f(i_2) < p_2 \le f(i_1)$, applying (R2) to $(i_1, p_2)$
-    gives $f(p_2) \le f(i_1) = p_1 - 1 < p_1 \le k$, contradicting
-    $k \le f(p_2)$.
-  \item \emph{Case 2: $i_2 > f(i_1)$, i.e.\ $p_1 \le i_2$.} By (R1),
-    $p_1 \le i_2 \le f(i_2) < p_2 \le k$, so $p_1 < k \le f(p_1)$. Meanwhile
-    $g(k) \le i_1 \le f(i_1) < p_1$. Thus $f(p_1) \ge k$ and $g(k) \le p_1$,
-    contradicting compatibility (C) on $(p_1, k)$.
-\end{itemize}
-The dual proof for $W'_j(f,g) \subseteq \supp(f)$ is symmetric (and formalized
-explicitly in Lean as \texttt{bad\_witness\_disjoint\_g}).
+For (1), take any $k \in (p_i, f(p_i)]$. By compatibility (C) applied to
+$(p_i, k)$, since $k \le f(p_i)$ we obtain $g(k) > p_i = f(i)+1 > i$ (using
+(R1)). Hence no $k > p_i$ can satisfy $g(k) \le i$, so
+$W_i(f,g) = \{p_i\}$ if $g(p_i) \le i$ and $\emptyset$ otherwise. When
+$g(p_i) \le i$, we have $g(p_i) \le i < f(i)+1 = p_i$, so $p_i \in \supp(g)$.
+Finally, distinct $i_1, i_2 \in \act(f)$ have $f(i_1) \ne f(i_2)$ by
+definition of $\act(f)$, hence $p_{i_1} \ne p_{i_2}$, so
+$W_{i_1}(f,g) \cap W_{i_2}(f,g) = \emptyset$. Part~(2) follows by exact
+left-right duality: for $k \in [g(q_j), q_j)$, compatibility (C) on $(k, q_j)$
+gives $f(k) < q_j = g(j)-1 < j$.
 \end{proof}
 
-\begin{theorem}[Unconditional proof of Chapoton Conjecture~4.6]
+Note that cross-family intersections $W_i(f,g) \cap W'_j(f,g)$ can be
+nonempty (for example, at $n=3$ with $f=(0,2,2)$ and $g=(0,0,2)$, we have
+$W_0(f,g) = W'_2(f,g) = \{1\}$). Only disjointness within each family is
+needed below.
+
+\begin{theorem}[Degree minimality, Chapoton Conjecture~4.6]
 \label{thm:c46}
 For all $n \ge 1$ and every interval $I = (S,T) \in \Int(\Tam_n)$:
 \begin{enumerate}
-  \item $|\bad(f_S)| \le |\supp(g_T)|$ and $|\bad(g_T)| \le |\supp(f_S)|$.
+  \item $|\bad(f_S, g_T)| \le |\supp(g_T)|$ and
+    $|\bad'(f_S, g_T)| \le |\supp(f_S)|$.
   \item $\deg_x(I) + \deg_y(I) + \deg_{\yb}(I) \ge n-1$ and
     $\deg_{\xb}(I) + \deg_y(I) + \deg_{\yb}(I) \ge n-1$.
   \item $\deg_x(I) + \deg_y(I) + \deg_{\yb}(I) + \deg_{\xb}(I) \ge n-1$, with
     equality if and only if $S = T$.
-  \item For every $n \ge 2$ and every non-trivial interval $S < T$,
-    $\deg_x(I) + \deg_y(I) + \deg_{\yb}(I) + \deg_{\xb}(I) \ge n$, and this
-    bound is attained (e.g.\ on $f(i)=i$, $g_T(1)=1$, and $g_T(j)=0$ for
-    $j \ne 1$).
+  \item For each fixed $n \ge 2$, the minimum of
+    $\deg_x(I)+\deg_y(I)+\deg_{\yb}(I)+\deg_{\xb}(I)$ over all non-trivial
+    intervals $S < T$ is $n$, attained by $f(i)=i$, $g_T(1)=1$, and
+    $g_T(j)=0$ for all $j \ne 1$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part~(1) follows immediately from Lemma~\ref{lem:disjoint} by choosing one
-witness from each nonempty set $W_i(f,g) \subseteq \supp(g)$ (yielding an
-injection $\bad(f) \hookrightarrow \supp(g)$), and dually
-$\bad(g) \hookrightarrow \supp(f)$.
+Part~(1) follows directly from Lemma~\ref{lem:disjoint}: the map
+$i \mapsto p_i = f_S(i)+1$ injects $\bad(f_S, g_T)$ into $\supp(g_T)$, and
+dually $j \mapsto q_j = g_T(j)-1$ injects $\bad'(f_S, g_T)$ into $\supp(f_S)$.
 
-For (2), Theorem~\ref{thm:fg}(2) and~(3) and part~(1) give
+For (2), Theorem~\ref{thm:fg}(1) and~(2) together with (1) give
 \begin{align*}
   \deg_x + \deg_y + \deg_{\yb}
-  &= (|\act(f)| - |\bad(f)|) + |\supp(g)| + |\supp(f)| \\
-  &= (n - 1) + (|\supp(g)| - |\bad(f)|) \ge n - 1,
+  &= (|\act(f)| - |\bad(f,g)|) + |\supp(g)| + |\supp(f)| \\
+  &= (n - 1) + (|\supp(g)| - |\bad(f,g)|) \ge n - 1,
 \end{align*}
 and dually $\deg_{\xb} + \deg_y + \deg_{\yb} \ge n - 1$.
 
-For (3), let $\delta = (n-1) - (\deg_y + \deg_{\yb})$. By
-Theorem~\ref{thm:fg}(4), $\delta \ge 0$. By (2), $\deg_x \ge \delta$ and
-$\deg_{\xb} \ge \delta$, so
+For (3), set $\delta = (n-1) - (\deg_y + \deg_{\yb})$. By
+Theorem~\ref{thm:fg}(3), $\delta \ge 0$, and by~(2), $\deg_x \ge \delta$ and
+$\deg_{\xb} \ge \delta$. Therefore
 \[
   \deg_x + \deg_y + \deg_{\yb} + \deg_{\xb} \ge (n - 1) + \delta \ge n - 1.
 \]
-Equality forces $\delta = 0$ and $\deg_x = \deg_{\xb} = 0$. If $S < T$, then
-any saturated chain from $S$ to $T$ in $\Tam_n$ yields an upper cover
-$S \lessdot S' \le T$, so $\deg_x(S,T) \ge 1$ (Chapoton's Lemma~4.1), a
-contradiction. Thus $S = T$. Conversely, if $S = T$, then
-$\deg_x = \deg_{\xb} = 0$ and $\deg_y + \deg_{\yb} = \outdeg(S) + \indeg(S) = n-1$.
+Equality forces $\delta = 0$ and $\deg_x = \deg_{\xb} = 0$. If $S < T$, any
+saturated chain from $S$ to $T$ in $\Tam_n$ provides an upper cover
+$S \lessdot S' \le T$, giving $\deg_x(S,T) \ge 1$ (Chapoton's Lemma~4.1), a
+contradiction. Hence $S = T$. Conversely, if $S = T$, then
+$\deg_x = \deg_{\xb} = 0$ and $\deg_y + \deg_{\yb} = \outdeg(S)+\indeg(S) = n-1$.
 
-For (4), if $S < T$ then $\deg_{\mathrm{tot}} > n-1$ by (3), hence
-$\deg_{\mathrm{tot}} \ge n$ by integrality. To verify sharpness for every
-$n \ge 2$, take $f(i)=i$ for all $0 \le i < n$ (the left comb $S$), and set
-$g_T(1)=1$ and $g_T(j)=0$ for all $j \ne 1$ (obtained from $S$ by rotating
-the left edge $(0,1)$). Then (L1), (L2), and (C) hold immediately, with
-$\supp(f)=\emptyset$ ($\deg_{\yb}=0$) and $\supp(g_T)=\{2,\dots,n-1\}$
-($\deg_y = n-2$). Moreover, $\act(f)=\{0,\dots,n-2\}$ with only $i=0$ passing
-(since $g_T(1)=1>0$, while $g_T(i+1)=0 \le i$ for $i \ge 1$), so $\deg_x = 1$;
-and $\act(g_T)=\{1\}$ with $j=1$ passing (since $f(0)=0<1$), so $\deg_{\xb}=1$.
-Thus $\deg_{\mathrm{tot}} = 1 + (n-2) + 0 + 1 = n$.
+For (4), if $S < T$ then $\deg_{\mathrm{tot}} > n-1$ by~(3), hence
+$\deg_{\mathrm{tot}} \ge n$. For $n \ge 2$, the pair $f(i)=i$ and
+$g_T(1)=1$, $g_T(j)=0$ ($j \ne 1$) satisfies (R1), (R2), (L1), (L2), and (C).
+Here $\supp(f)=\emptyset$ ($\deg_{\yb}=0$) and $\supp(g_T)=\{2,\dots,n-1\}$
+($\deg_y = n-2$). Moreover, $\act(f)=\{0,\dots,n-2\}$, and by
+Lemma~\ref{lem:disjoint}(1) only $i=0$ passes (since $g_T(1)=1>0$, while
+$g_T(i+1)=0 \le i$ for $i \ge 1$), so $\deg_x=1$. Also $\act(g_T)=\{1\}$, and
+by Lemma~\ref{lem:disjoint}(2) index $j=1$ passes (since $f(0)=0<1$), so
+$\deg_{\xb}=1$. Thus $\deg_{\mathrm{tot}} = 1 + (n-2) + 0 + 1 = n$.
 \end{proof}
 
 \begin{remark}
-Part~(2) recovers the lower bound of Chapoton's Proposition~4.4 purely
-combinatorially, without invoking the functional equations for $\Phi$ and
-$\Theta$. Note also that in our proof of~(4), for $n=2$ the pair
-$f=(0,1)$, $g=(0,1)$ has $\deg_y = 0$, $\deg_{\yb} = 0$, $\deg_x = 1$,
-$\deg_{\xb} = 1$, and total degree $2 = n$.
+Part~(2) gives a generating-function-free proof of the lower bound in
+Chapoton's Proposition~4.4 (without addressing his enumeration of the
+bicubic-map equality class).
 \end{remark}
 
-\section{Proof of Chapoton's Conjecture~4.7, Proposition~4.8 Equivalence, and Antichain Remark}
+\section{Motzkin Bijection (Conjecture~4.7) and the Antichain Property}
 
-Define the two subsets of $\Int(\Tam_n)$ appearing in Conjecture~4.7 and
+Define the two subsets of $\Int(\Tam_n)$ from Conjecture~4.7 and
 Proposition~4.8 of~\cite{Chapoton2018}:
 \begin{align*}
   \mathcal{C}_n &= \{I \in \Int(\Tam_n) :
@@ -491,114 +533,119 @@ Proposition~4.8 of~\cite{Chapoton2018}:
   \mathcal{F}^{\mathrm{full}}_n &= \{(S,T) \in \Int(\Tam_n) :
     \deg_x(S,T) = \outdeg(S) \text{ and } \deg_{\xb}(S,T) = \indeg(T)\}.
 \end{align*}
-In lattice-theoretic terms, $(S,T) \in \mathcal{F}^{\mathrm{full}}_n$ iff
-every upper cover of $S$ lies below $T$ and every lower cover of $T$ lies above
-$S$, i.e.\ $\bigvee_{S \lessdot S'} S' \le T$ and
-$S \le \bigwedge_{T' \lessdot T} T'$. (In the $\FG_n$ model, this is
-precisely $\bad(f) = \emptyset$ and $\bad(g) = \emptyset$.)
+Since $\Tam_n$ is a bounded lattice and $(n-1)$-regular,
+$(S,T) \in \mathcal{F}^{\mathrm{full}}_n$ holds iff
+$\bigvee_{S \lessdot S'} S' \le T$ and $S \le \bigwedge_{T' \lessdot T} T'$
+(with the usual convention for empty joins and meets), equivalently
+$\bad(f_S, g_T) = \bad'(f_S, g_T) = \emptyset$.
 
-Let $\NCM(m)$ denote the set of \emph{non-crossing partial matchings} on
-$\{0,1,\dots,m-1\}$: sets $M$ of pairs $(a,b)$ with $0 \le a < b < m$ such that
-all $2|M|$ endpoints are pairwise distinct and no two pairs cross (i.e.\
-$a_1 < a_2 < b_1 \implies b_2 < b_1$). For $M \in \NCM(n-1)$, define
-$(f_M, g_M)$ on $\{0,\dots,n-1\}$ by
+Let $\NCM(m)$ denote the set of non-crossing partial matchings on
+$\{0,1,\dots,m-1\}$: sets $M$ of pairs $(a,b)$ with $0 \le a < b < m$ whose
+$2|M|$ endpoints are pairwise distinct and such that no two pairs cross
+($a_1 < a_2 < b_1 \implies b_2 < b_1$). For $M \in \NCM(n-1)$, define
+$A(M) = (f_M, g_M)$ on $\{0,\dots,n-1\}$ by
 \[
   f_M(i) = \begin{cases} b & \text{if } (i,b) \in M, \\ i & \text{otherwise,} \end{cases}
   \qquad
   g_M(j) = \begin{cases} a+1 & \text{if } (a,j-1) \in M, \\ j & \text{otherwise.} \end{cases}
 \]
+Note that $0 \le a < b \le n-2$ implies $1 \le a+1 < b+1 \le n-1$, so all
+modified values stay inside $\{0,\dots,n-1\}$.
 
 \begin{lemma}[Set equality and exact pairing]
 \label{lem:pairing}
-For every $n \ge 1$ and $(f,g) \in \FG_n$:
+Let $n \ge 1$ and $(f,g) \in \FG_n$.
 \begin{enumerate}
-  \item $(f,g) \in \mathcal{C}_n$ if and only if $(f,g) \in \mathcal{F}^{\mathrm{full}}_n$.
-  \item When $(f,g) \in \mathcal{C}_n$, we have $|\supp(f)| = |\supp(g)|$, the
+  \item $(f,g) \in \mathcal{C}_n$ if and only if
+    $(f,g) \in \mathcal{F}^{\mathrm{full}}_n$.
+  \item If $(f,g) \in \mathcal{C}_n$, then $|\supp(f)| = |\supp(g)|$, the
     restrictions $f|_{\supp(f)}$ and $g|_{\supp(g)}$ are injective, and for
     every $i \in \supp(f)$ we have $f(i)+1 \in \supp(g)$ and $g(f(i)+1) = i+1$;
     dually, for every $j \in \supp(g)$ we have $g(j) \ge 1$,
     $g(j)-1 \in \supp(f)$, and $f(g(j)-1) = j-1$.
-  \item The set $M(f,g) = \{(i, f(i)) : i \in \supp(f)\}$ lies in $\NCM(n-1)$
-    and satisfies $(f_{M(f,g)}, g_{M(f,g)}) = (f,g)$.
+  \item If $(f,g) \in \mathcal{C}_n$, then
+    $B(f,g) := \{(i, f(i)) : i \in \supp(f)\}$ belongs to $\NCM(n-1)$ and
+    satisfies $A(B(f,g)) = (f,g)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We first prove the ($\Rightarrow$) direction of (1): if
-$\deg_x + \deg_y = n-1$ and $\deg_{\xb} + \deg_{\yb} = n-1$, then by
-Theorem~\ref{thm:fg}(4),
+For (1) ($\Rightarrow$), if $\deg_x+\deg_y = \deg_{\xb}+\deg_{\yb} = n-1$,
+then Theorem~\ref{thm:fg}(3) gives
 \[
-  2(n-1) = (\deg_x + \deg_y) + (\deg_{\xb} + \deg_{\yb})
-         = (\deg_x + \deg_{\yb}) + (\deg_{\xb} + \deg_y) \le 2(n-1).
+  2(n-1) = (\deg_x+\deg_y)+(\deg_{\xb}+\deg_{\yb})
+         = (\deg_x+\deg_{\yb})+(\deg_{\xb}+\deg_y) \le 2(n-1).
 \]
-Hence both inequalities are equalities, i.e.\ $\deg_x = (n-1)-\deg_{\yb} = |\act(f)| = \outdeg(S)$
-and $\deg_{\xb} = (n-1)-\deg_y = |\act(g)| = \indeg(T)$, so
+Thus both inequalities are equalities, so
+$\deg_x = (n-1)-\deg_{\yb} = |\act(f)| = \outdeg(S)$ and
+$\deg_{\xb} = (n-1)-\deg_y = |\act(g)| = \indeg(T)$, i.e.\
 $(f,g) \in \mathcal{F}^{\mathrm{full}}_n$.
 
-Now assume $(f,g) \in \mathcal{F}^{\mathrm{full}}_n$, so $\bad(f) = \emptyset$
-and $\bad(g) = \emptyset$. We prove the key inclusion:
+For (1) ($\Leftarrow$), assume $(f,g) \in \mathcal{F}^{\mathrm{full}}_n$, so
+$\bad(f,g) = \bad'(f,g) = \emptyset$. For any $i \in \supp(f)$, compatibility
+(C) on $(i,i+1)$ gives $g(i+1)=i+1$. Let $b = \max g^{-1}(i+1)$, so
+$b \in \act(g)$ and $g(b)=i+1$. If $b=i+1$, then $q_b = i$ satisfies
+$f(q_b) = f(i) \ge i+1 = b$, putting $b \in \bad'(f,g)$ by
+Lemma~\ref{lem:disjoint}(2), a contradiction. Therefore $b > i+1 = g(b)$,
+i.e.\ $b \in \supp(g)$. This proves
 \begin{equation}
 \label{eq:f-to-g}
-  \forall i \in \supp(f),\quad \exists b \in \supp(g) \text{ such that } g(b) = i+1.
+  \forall i \in \supp(f),\quad \exists b \in \supp(g) \text{ with } g(b) = i+1.
 \end{equation}
-Indeed, let $i \in \supp(f)$. Then $f(i) \ge i+1$, so compatibility (C) on
-$(i,i+1)$ gives $g(i+1) = i+1$. Let $b = \max g^{-1}(i+1)$. Then
-$b \in \act(g)$ and $g(b) = i+1$. If $b = i+1$, then $q = g(b)-1 = i$ and
-$k = i \in [g(q), q]$ satisfies $f(i) \ge i+1 = b$, putting $b \in \bad(g)$,
-a contradiction. Therefore $b > i+1 = g(b)$, so $b \in \supp(g)$,
-proving~\eqref{eq:f-to-g}.
-
-Dually, $\bad(f) = \emptyset$ implies:
+Dually, $\bad(f,g) = \emptyset$ and Lemma~\ref{lem:disjoint}(1) yield
 \begin{equation}
 \label{eq:g-to-f}
-  \forall j \in \supp(g),\quad \exists a \in \supp(f) \text{ such that } f(a) = j-1.
+  \forall j \in \supp(g),\quad \exists a \in \supp(f) \text{ with } f(a) = j-1.
 \end{equation}
-Since the values $i+1$ for $i \in \supp(f)$ are distinct, \eqref{eq:f-to-g}
-gives $|\supp(f)| \le |\supp(g)|$; similarly, \eqref{eq:g-to-f} gives
-$|\supp(g)| \le |\supp(f)|$. Thus $|\supp(f)| = |\supp(g)|$, which combined
-with $\bad(f) = \bad(g) = \emptyset$ gives
-$\deg_x + \deg_y = |\act(f)| + |\supp(g)| = |\act(f)| + |\supp(f)| = n-1$ and
-dually $\deg_{\xb} + \deg_{\yb} = n-1$. This finishes the proof of~(1).
+Since $i \mapsto i+1$ is injective, \eqref{eq:f-to-g} implies
+$|\supp(f)| \le |\supp(g)|$; similarly, \eqref{eq:g-to-f} implies
+$|\supp(g)| \le |\supp(f)|$. Hence $|\supp(f)| = |\supp(g)|$. Together with
+$\bad(f,g) = \bad'(f,g) = \emptyset$ and Theorem~\ref{thm:fg}(1) to~(2), this
+gives $\deg_x+\deg_y = |\act(f)|+|\supp(f)| = n-1$ and
+$\deg_{\xb}+\deg_{\yb} = |\act(g)|+|\supp(g)| = n-1$, so
+$(f,g) \in \mathcal{C}_n$.
 
-For~(2), because $|\supp(f)| = |\supp(g)|$, the injection
-$j \mapsto a_j$ (choosing $a_j \in \supp(f)$ with $f(a_j) = j-1$ from~\eqref{eq:g-to-f})
-is a bijection $\supp(g) \xrightarrow{\sim} \supp(f)$. Hence every
-$i \in \supp(f)$ equals $a_j$ for a unique $j \in \supp(g)$, meaning
-$f(i)+1 = j \in \supp(g)$; moreover, $i \mapsto f(i)+1$ is a bijection
-$\supp(f) \xrightarrow{\sim} \supp(g)$, so $f|_{\supp(f)}$ is injective.
-Dually, \eqref{eq:f-to-g} yields a bijection
-$i \mapsto b_i$ from $\supp(f)$ onto $\supp(g)$ with $g(b_i) = i+1$, and
-$g|_{\supp(g)}$ is injective.
+For (2), assume $(f,g) \in \mathcal{C}_n$, so $|\supp(f)| = |\supp(g)|$.
+Choosing $a_j \in \supp(f)$ with $f(a_j) = j-1$ from~\eqref{eq:g-to-f} defines
+an injection, hence bijection, $\supp(g) \xrightarrow{\sim} \supp(f)$. Thus
+$i \mapsto f(i)+1$ is a bijection $\supp(f) \xrightarrow{\sim} \supp(g)$, so
+$f|_{\supp(f)}$ is injective. Dually, choosing $b_i \in \supp(g)$ with
+$g(b_i)=i+1$ from~\eqref{eq:f-to-g} defines a bijection
+$i \mapsto b_i$ from $\supp(f)$ onto $\supp(g)$, and $g|_{\supp(g)}$ is
+injective.
 
-For each $i \in \supp(f)$, since $b_i \in \supp(g)$ is the unique index with
-$g(b_i) = i+1$, we have $b_i \in \act(g)$. As $\bad(g) = \emptyset$, the index
-$k = i \in [g(i), i]$ cannot satisfy $b_i \le f(i)$; hence $f(i)+1 \le b_i$.
-Now both $i \mapsto f(i)+1$ and $i \mapsto b_i$ are bijections
-$\supp(f) \xrightarrow{\sim} \supp(g)$, so
+Fix $i \in \supp(f)$. Because $g|_{\supp(g)}$ is injective, $b_i$ is the
+unique element of $\supp(g)$ with $g(b_i) = i+1$ (and since any element
+$c > b_i$ with $g(c) = i+1$ would satisfy $g(c) = i+1 < b_i < c$, hence
+$c \in \supp(g)$, $b_i$ is in fact the largest preimage of $i+1$ in
+$\{0,\dots,n-1\}$). Thus $b_i \in \act(g)$. As $\bad'(f,g) = \emptyset$,
+Lemma~\ref{lem:disjoint}(2) on $b_i$ (with $q_{b_i} = i$) gives $f(i) < b_i$,
+i.e.\ $f(i)+1 \le b_i$. Since both $i \mapsto f(i)+1$ and $i \mapsto b_i$ are
+bijections $\supp(f) \xrightarrow{\sim} \supp(g)$,
 \[
   \sum_{i \in \supp(f)} (f(i)+1) = \sum_{j \in \supp(g)} j = \sum_{i \in \supp(f)} b_i.
 \]
-Since $f(i)+1 \le b_i$ for every $i \in \supp(f)$, equality holds everywhere:
-$f(i)+1 = b_i$, i.e.\ $g(f(i)+1) = i+1$. In particular, for any
-$j \in \supp(g)$, writing $j = f(a)+1$ with $a \in \supp(f)$ gives $g(j) = a+1 \ge 1$,
-$g(j)-1 = a \in \supp(f)$, and $f(g(j)-1) = j-1$.
+Hence $f(i)+1 = b_i$ for every $i \in \supp(f)$, so $g(f(i)+1) = i+1$. For any
+$j \in \supp(g)$, writing $j = f(a)+1$ with $a \in \supp(f)$ gives
+$g(j) = a+1 \ge 1$, $g(j)-1 = a \in \supp(f)$, and $f(g(j)-1) = j-1$.
 
-For~(3), let $M = \{(i, f(i)) : i \in \supp(f)\}$. Every pair has
-$0 \le i < f(i) \le n-2$ (since $f(i)+1 \in \supp(g) \subseteq \{1,\dots,n-1\}$).
-For distinct $i_1, i_2 \in \supp(f)$, we have $f(i_1) \ne f(i_2)$ by
-injectivity of $f|_{\supp(f)}$, and $f(i_1) \ne i_2$ (and $f(i_2) \ne i_1$)
-because no element of $\supp(f)$ lies in the image of $f$ (proved in
-Theorem~\ref{thm:fg}(2)). If $i_1 < i_2 < f(i_1)$, then (R2) gives
-$f(i_2) \le f(i_1)$, and injectivity sharpens this to $f(i_2) < f(i_1)$.
-Hence $M \in \NCM(n-1)$. Finally, by definition of $f_M, g_M$ and part~(2),
-$(f_M, g_M) = (f,g)$.
+For (3), assume $(f,g) \in \mathcal{C}_n$ and let
+$M = B(f,g) = \{(i,f(i)) : i \in \supp(f)\}$. By~(2), every $i \in \supp(f)$
+satisfies $f(i)+1 \in \supp(g) \subseteq \{1,\dots,n-1\}$, so
+$0 \le i < f(i) \le n-2$. For distinct $i_1,i_2 \in \supp(f)$, we have
+$f(i_1) \ne f(i_2)$ by injectivity of $f|_{\supp(f)}$, and $f(i_1) \ne i_2$
+(and $f(i_2) \ne i_1$) because no element of $\supp(f)$ lies in the image of
+$f$ (Theorem~\ref{thm:fg}(1)). If $i_1 < i_2 < f(i_1)$, then (R2) gives
+$f(i_2) \le f(i_1)$, and injectivity gives $f(i_2) < f(i_1)$. Hence
+$M \in \NCM(n-1)$. Finally, $f_M = f$ by definition of $M$, and $g_M = g$ by
+the pairing identities in~(2).
 \end{proof}
 
-\begin{theorem}[Unconditional proof of Chapoton Conjecture~4.7 and refinement]
+\begin{theorem}[Motzkin bijection and refined polynomial, Chapoton Conjecture~4.7]
 \label{thm:c47}
-For every $n \ge 1$, the map $M \mapsto (f_M, g_M)$ is a bijection from
-$\NCM(n-1)$ onto $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$, sending a
-matching of size $k = |M|$ to an interval with exponents
+For every $n \ge 1$, the map $A : \NCM(n-1) \to \mathcal{C}_n$,
+$A(M) = (f_M, g_M)$, is a bijection sending a matching of size $k = |M|$ to an
+interval with exponents
 $(\deg_x, \deg_y, \deg_{\yb}, \deg_{\xb}) = (n-1-k, k, k, n-1-k)$.
 Consequently,
 \[
@@ -609,67 +656,60 @@ and in particular $|\mathcal{C}_n| = M_{n-1}$ (OEIS A001006).
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:pairing}, $M(f,g)$ is a left inverse to $M \mapsto (f_M,g_M)$,
-and $|M(f,g)| = |\supp(f)| = |\supp(g)|$. It remains to show that for every
-$M \in \NCM(n-1)$, we have $(f_M, g_M) \in \FG_n$ and
-$(f_M, g_M) \in \mathcal{F}^{\mathrm{full}}_n$ (with exponents
-$(n-1-|M|, |M|, |M|, n-1-|M|)$).
+We first verify that $A(M) = (f_M, g_M) \in \FG_n$ for every
+$M \in \NCM(n-1)$. Conditions (R1) and (L1) are immediate from
+$0 \le a < b \le n-2$ for all $(a,b) \in M$. For (R2), suppose
+$i < b \le f_M(i)$; then $p_1 = (i, b_1) \in M$ with $b_1 = f_M(i)$. If $b$
+is not a left endpoint in $M$, then $f_M(b) = b \le b_1$. If
+$p_2 = (b, b_2) \in M$, then endpoint disjointness excludes $b = b_1$, so
+$i < b < b_1$, and non-crossing gives $f_M(b) = b_2 < b_1 = f_M(i)$.
+Condition (L2) follows symmetrically by the reflection
+$(a,b) \mapsto (n-2-b, n-2-a)$ on $\NCM(n-1)$. For (C), suppose
+$i < j \le f_M(i)$, so $p_1 = (i, b_1) \in M$ with $j \le b_1$. If $j-1$ is
+not a right endpoint in $M$, then $g_M(j) = j > i$. Otherwise
+$p_2 = (a_2, j-1) \in M$. Since $j-1 < b_1$, we have $p_2 \ne p_1$, so
+endpoint disjointness excludes $a_2 = i$ and $j-1 = i$. If $a_2 > i$ then
+$g_M(j) = a_2+1 > i$; if $a_2 < i$ then $a_2 < i < j-1 < b_1$, violating
+non-crossing. Thus $(f_M, g_M) \in \FG_n$.
 
-\emph{Validity in $\FG_n$.} Conditions (R1) and (L1) are immediate from
-$0 \le a < b \le n-2$ for every $(a,b) \in M$.
-For (R2), suppose $i < b \le f_M(i)$. Then $i$ must be the left endpoint of
-some $(a_1, b_1) \in M$ with $b_1 = f_M(i)$. If $b$ is not a left endpoint in
-$M$, then $f_M(b) = b \le b_1$. Otherwise $b = a_2$ for some $(a_2, b_2) \in M$;
-by disjointness $a_2 \ne b_1$, so $a_1 < a_2 < b_1$, and non-crossing gives
-$f_M(b) = b_2 < b_1 = f_M(i)$. The verification of (L2) is dual.
-For (C), suppose $i < j \le f_M(i)$. Then $(i, b_1) \in M$ with $j \le b_1$.
-If $j-1$ is not a right endpoint in $M$, then $g_M(j) = j > i$. Otherwise
-$(a_2, j-1) \in M$; if $(a_2, j-1) = (i, b_1)$ then $g_M(j) = i+1 > i$.
-Otherwise $a_2 \ne i$ and $j-1 < b_1$: if $a_2 > i$ then $g_M(j) = a_2+1 > i$;
-if $a_2 < i$ then $a_2 < i < j-1 < b_1$ violates non-crossing. Thus
-$(f_M, g_M) \in \FG_n$.
+Next we show $(f_M, g_M) \in \mathcal{F}^{\mathrm{full}}_n = \mathcal{C}_n$
+using Lemma~\ref{lem:disjoint}. If $i \in \bad(f_M, g_M)$, then
+$g_M(f_M(i)+1) \le i < f_M(i)+1$, so there exists a pair
+$(a, f_M(i)) \in M$ with $a+1 \le i$; thus $a < i$ and $f_M(a) = f_M(i)$,
+contradicting $i \in \act(f_M)$. Hence $\bad(f_M, g_M) = \emptyset$. Dually,
+if $j \in \bad'(f_M, g_M)$, then $f_M(g_M(j)-1) \ge j > g_M(j)-1$, so there
+exists a pair $(g_M(j)-1, b) \in M$ with $b \ge j$; since $b \le n-2$ we
+have $j < b+1 < n$ and $g_M(b+1) = g_M(j)$, contradicting $j \in \act(g_M)$.
+Hence $\bad'(f_M, g_M) = \emptyset$, so $A(M) \in \mathcal{C}_n$.
 
-\emph{Membership in $\mathcal{F}^{\mathrm{full}}_n$.} We show
-$\bad(f_M) = \emptyset$. Suppose for contradiction that $i \in \act(f_M)$ and
-$k \in [f_M(i)+1, f_M(f_M(i)+1)]$ satisfies $g_M(k) \le i$. Since
-$k \ge f_M(i)+1 > i \ge g_M(k)$, we have $g_M(k) < k$, so there is a unique
-pair $p_2 = (a_2, b_2) \in M$ with $k = b_2+1$ and $g_M(k) = a_2+1 \le i$.
-\begin{itemize}
-  \item If $f_M(i) = i$ and $f_M(i+1) = i+1$, then $k = i+1$, so $b_2 = i$ and
-    $f_M(a_2) = i = f_M(i)$ with $a_2 < i$, contradicting $i \in \act(f_M)$.
-  \item If $f_M(i) = i$ and $(i+1, b_3) = p_3 \in M$, then $i+1 \le k \le b_3$,
-    so $a_2 < i < i+1 \le b_2+1 \le b_3+1$. If $p_2 = p_3$ then $a_2 = i+1 > i$,
-    contradiction; if $b_2 = i$ then $f_M(a_2) = i = f_M(i)$ contradicts
-    $i \in \act(f_M)$; otherwise $a_2 < i+1 < b_2 \le b_3$, contradicting
-    non-crossing (or disjointness if $b_2 = b_3$).
-  \item If $(i, b_1) = p_1 \in M$ and $f_M(b_1+1) = b_1+1$, then $k = b_1+1$, so
-    $b_2 = b_1$, forcing $p_2 = p_1$ and $a_2 = i$, contradicting $a_2+1 \le i$.
-  \item If $(i, b_1) = p_1 \in M$ and $(b_1+1, b_3) = p_3 \in M$, then
-    $a_2 < i = a_1 < b_1 < b_1+1 \le b_2+1 \le b_3+1$. Here $p_2 \ne p_1$ (as
-    $a_2 < a_1$) and $b_2 \ne b_1$ (disjointness), so $b_2 \ge b_1+1$. Also
-    $p_2 \ne p_3$ (as $a_2 < b_1+1$), so $a_2 < b_1+1 < b_2 \le b_3$,
-    contradicting non-crossing (or disjointness if $b_2 = b_3$).
-\end{itemize}
-Thus $\bad(f_M) = \emptyset$. The dual argument shows $\bad(g_M) = \emptyset$,
-so $(f_M, g_M) \in \mathcal{F}^{\mathrm{full}}_n = \mathcal{C}_n$.
-Clearly $|\supp(f_M)| = |M|$, so by Lemma~\ref{lem:pairing}(2) and
-Theorem~\ref{thm:fg}(3), the exponents are $(n-1-|M|, |M|, |M|, n-1-|M|)$.
+To verify bijectivity, Lemma~\ref{lem:pairing}(3) shows that
+$A \circ B = \mathrm{id}_{\mathcal{C}_n}$ (so $B$ is a right inverse of $A$).
+Conversely, for any $M \in \NCM(n-1)$, $\supp(f_M)$ is precisely the set of
+left endpoints of pairs in $M$ and $f_M(a)=b$ for each $(a,b) \in M$, so
+$B(A(M)) = M$, i.e.\ $B \circ A = \mathrm{id}_{\NCM(n-1)}$. Clearly
+$|\supp(f_M)| = |M|$, so by Lemma~\ref{lem:pairing}(2) and
+Theorem~\ref{thm:fg}(2), the four exponents are
+$(n-1-|M|, |M|, |M|, n-1-|M|)$.
 
-\emph{Enumeration.} A non-crossing partial matching $M \in \NCM(m)$ of size $k$
-is uniquely specified by choosing a subset of $2k$ endpoints in $\{0,\dots,m-1\}$
-($\binom{m}{2k}$ ways) and placing a non-crossing perfect matching on those
-$2k$ points ($C_k$ ways). Summing over $k$ gives the stated polynomial, and
-setting $x=y=\yb=\xb=1$ yields the classical identity
-$\sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \binom{n-1}{2k} C_k = M_{n-1}$.
+Finally, to count $\NCM(m)$ by matching size $k$ (with $m = n-1$), encode each
+$M \in \NCM(m)$ as a word of length $m$ over $\{U, D, H\}$ by placing $U$ at
+each left endpoint, $D$ at each right endpoint, and $H$ at each unmatched
+vertex. The non-crossing condition puts $\NCM(m)$ in bijection with Motzkin
+paths of length $m$ (lattice paths from $(0,0)$ to $(m,0)$ using steps
+$U=(1,1)$, $D=(1,-1)$, $H=(1,0)$ never going below the $x$-axis): reading
+left to right, a stack pairs each $D$ with the most recent unmatched $U$.
+Fixing $k = |M|$ chooses the $2k$ non-horizontal positions in $\binom{m}{2k}$
+ways, and removing the $m-2k$ horizontal steps yields a Dyck path of
+semilength $k$ (counted by the Catalan number $C_k = \frac{1}{k+1}\binom{2k}{k}$
+via the standard reflection principle: paths from $(0,0)$ to $(2k,0)$ that
+touch $y=-1$ biject with all paths from $(0,0)$ to $(2k,-2)$, giving
+$\binom{2k}{k} - \binom{2k}{k-1} = C_k$). Summing over
+$0 \le k \le \lfloor m/2 \rfloor$ produces both the refined four-variable
+polynomial and the Motzkin count
+$M_m = \sum_{k=0}^{\lfloor m/2 \rfloor} \binom{m}{2k} C_k$.
 \end{proof}
 
-\begin{remark}
-Chapoton's Proposition~4.8 follows immediately without assuming
-Conjecture~2.2, since the set of intervals in Proposition~4.8 is precisely
-$\mathcal{F}^{\mathrm{full}}_n = \mathcal{C}_n$.
-\end{remark}
-
-\begin{theorem}[Unconditional proof of Chapoton's antichain remark]
+\begin{theorem}[Antichain property of $\mathcal{C}_n$]
 \label{thm:antichain}
 For every $n \ge 1$, the set $\mathcal{C}_n$ is an antichain in $\Int(\Tam_n)$:
 if $(S_1, T_1), (S_2, T_2) \in \mathcal{C}_n$ satisfy $S_1 \le S_2$ and
@@ -678,58 +718,57 @@ $T_1 \le T_2$, then $(S_1, T_1) = (S_2, T_2)$.
 
 \begin{proof}
 Write $(f_1, g_1) = (f_{S_1}, g_{T_1})$ and $(f_2, g_2) = (f_{S_2}, g_{T_2})$.
-By Lemma~\ref{lem:trees}(1), $f_1(i) \le f_2(i)$ and $g_1(j) \le g_2(j)$ for
-all $0 \le i,j < n$. Therefore $\supp(f_1) \subseteq \supp(f_2)$ and
+By Lemma~\ref{lem:trees}(2), $f_1(i) \le f_2(i)$ and $g_1(j) \le g_2(j)$ for
+all $0 \le i,j < n$. Hence $\supp(f_1) \subseteq \supp(f_2)$ and
 $\supp(g_2) \subseteq \supp(g_1)$. By Lemma~\ref{lem:pairing}(2),
 $|\supp(f_1)| = |\supp(g_1)|$ and $|\supp(f_2)| = |\supp(g_2)|$, so
 \[
   |\supp(f_1)| \le |\supp(f_2)| = |\supp(g_2)| \le |\supp(g_1)| = |\supp(f_1)|.
 \]
-Hence all four sets have equal cardinality, forcing
-$\supp(f_1) = \supp(f_2) =: A$ and $\supp(g_1) = \supp(g_2) =: B$.
-By Lemma~\ref{lem:pairing}(2), both $i \mapsto f_1(i)+1$ and $i \mapsto f_2(i)+1$
-are bijections $A \xrightarrow{\sim} B$. Thus
+All four cardinalities agree, forcing $\supp(f_1) = \supp(f_2) =: E$ and
+$\supp(g_1) = \supp(g_2) =: F$. By Lemma~\ref{lem:pairing}(2), both
+$i \mapsto f_1(i)+1$ and $i \mapsto f_2(i)+1$ are bijections
+$E \xrightarrow{\sim} F$, so
 \[
-  \sum_{i \in A} (f_1(i)+1) = \sum_{j \in B} j = \sum_{i \in A} (f_2(i)+1).
+  \sum_{i \in E} (f_1(i)+1) = \sum_{j \in F} j = \sum_{i \in E} (f_2(i)+1).
 \]
-Because $f_1(i)+1 \le f_2(i)+1$ for every $i \in A$, we obtain $f_1(i) = f_2(i)$
-for all $i \in A$, and trivially $f_1(i) = i = f_2(i)$ for $i \notin A$. Thus
-$f_1 = f_2$, so $S_1 = S_2$. By Lemma~\ref{lem:pairing}(3),
-$g_1 = g_{M(f_1,g_1)} = g_{M(f_2,g_2)} = g_2$, so $T_1 = T_2$.
+As $f_1(i)+1 \le f_2(i)+1$ for every $i \in E$, we conclude $f_1(i)=f_2(i)$
+for all $i \in E$ (and trivially $f_1(i)=i=f_2(i)$ for $i \notin E$). Thus
+$f_1 = f_2$, so $S_1 = S_2$, and Lemma~\ref{lem:pairing}(3) gives
+$g_1 = g_{B(f_1,g_1)} = g_{B(f_2,g_2)} = g_2$, so $T_1 = T_2$.
 \end{proof}
 
-\section{Computational Observation Toward Conjecture~2.2}
+\section{Finite Observation Toward Conjecture~2.2}
 
-Chapoton's Conjecture~2.2 (\texttt{conjecture\_x\_xbar} in arXiv:1711.05027v1),
-which asserts that $\DD_n(x,y,\yb,\xb) = \DD_n(\xb,y,\yb,x)$, remains open and
-is \emph{not} proved in this paper. However, our exact verification across
-$1 \le n \le 8$ uncovered a substantially stronger apparent symmetry.
+Chapoton's Conjecture~2.2 ($\DD_n(x,y,\yb,\xb) = \DD_n(\xb,y,\yb,x)$) remains
+open and is \emph{not} proved in this paper. Extending Chapoton's own
+experimental verification of the global symmetry through $n=8$, we report an
+apparent fiberwise refinement.
 
+For a planar binary tree $T \in \Tam_n$ with internal nodes indexed
+$0,\dots,n-1$ in inorder, let
+\begin{align*}
+  E_L(T) &= \{(i, p) : i \text{ is the internal left child of } p \text{ in } T\}, \\
+  E_R(T) &= \{(p, j) : j \text{ is the internal right child of } p \text{ in } T\}.
+\end{align*}
 For an interval $(S,T) \in \Int(\Tam_n)$, define the eight-tuple invariant
 \[
   \mathcal{I}(S,T) = \big(\can(S),\ \can(T),\ \lsp(T),\ \rsp(S),\ t_\ell(S,T),\ t_r(S,T),\ c_L(S,T),\ c_R(S,T)\big),
 \]
-where:
-\begin{itemize}
-  \item $\can(T) \in \{L,R\}^{n-1}$ is the canopy word of $T$ (recording the
-    left/right orientations of the $n-1$ internal leaves of $T$ from left to right);
-  \item $\lsp(T)$ is the set of inorder indices on the left spine of $T$, and
-    $\rsp(S)$ is the set of inorder indices on the right spine of $S$;
-  \item $t_\ell(S,T) = \{i : \ell_S(i) = \ell_T(i)\}$ and
-    $t_r(S,T) = \{i : r_S(i) = r_T(i)\}$ are the tight-inequality sets;
-  \item $c_L(S,T) = E_L(S) \cap E_L(T)$ and $c_R(S,T) = E_R(S) \cap E_R(T)$ are
-    the common left-child and right-child edges of $S$ and $T$.
-\end{itemize}
-Note that $\can(S)$ determines $\deg_{\yb}(S,T)$ and $\can(T)$ determines
-$\deg_y(S,T)$, so symmetry of $(\deg_x, \deg_{\xb})$ inside every fiber of
-$\mathcal{I}$ would imply Conjecture~2.2. Across all $138{,}647$ intervals of
-$\Tam_1,\dots,\Tam_8$, we observed zero asymmetries in any fiber of
-$\mathcal{I}$ (including all $79{,}584$ distinct fibers and all $28{,}016$
-intervals with $\deg_x \ne \deg_{\xb}$ at $n=8$).
+where $\can(T) \in \{L,R\}^{n-1}$ is the reduced canopy word recording the
+left/right orientations of the $n-1$ non-extremal leaves of $T$ from left to
+right, $\lsp(T)$ is the set of inorder indices on the left spine of $T$,
+$\rsp(S)$ is the set of inorder indices on the right spine of $S$,
+$t_\ell(S,T) = \{i : \ell_S(i) = \ell_T(i)\}$,
+$t_r(S,T) = \{i : r_S(i) = r_T(i)\}$,
+$c_L(S,T) = E_L(S) \cap E_L(T)$, and $c_R(S,T) = E_R(S) \cap E_R(T)$.
+Since $\can(S)$ determines $\deg_{\yb}(S,T)$ and $\can(T)$ determines
+$\deg_y(S,T)$, symmetry of $(\deg_x,\deg_{\xb})$ inside every fiber of
+$\mathcal{I}$ would imply Conjecture~2.2 upon summing over all fibers.
 
-\begin{conjecture}[Refinement of Chapoton Conjecture~2.2, observed for $n \le 8$]
-For every $n \ge 1$ and every fiber $\mathcal{B}$ of the invariant
-$\mathcal{I}$ on $\Int(\Tam_n)$, the bivariate polynomial
+\begin{conjecture}[Refinement of Chapoton Conjecture~2.2]
+For every $n \ge 1$ and every fiber $\mathcal{B}$ of $\mathcal{I}$ on
+$\Int(\Tam_n)$, the bivariate polynomial
 $\sum_{I \in \mathcal{B}} x^{\deg_x(I)} \xb^{\deg_{\xb}(I)}$ is symmetric in
 $x$ and $\xb$.
 \end{conjecture}
@@ -738,28 +777,29 @@ $x$ and $\xb$.
 
 \section{Verification Artifacts}
 
-All verification code, data outputs, and the pure-\texttt{Init} Lean~4.36.0
-formalization are publicly available in the companion MIT-licensed repository:
+The companion MIT-licensed repository is
 \url{https://github.com/lluiseriksson/tamari-interval-valence-conjectures}.
-The script \texttt{scripts/audit\_zero\_float.py} verifies via Python AST
-inspection that \texttt{scripts/verify\_zero\_float.py} and
-\texttt{tests/test\_tamari.py} contain zero floating-point constants, zero
-true-division operators, and zero banned floating-point imports:
-\texttt{TOTAL\_AST=(0, 0, 0)}.
+The claims in this appendix summarize author-reported artifact checks; the
+analytical proofs in Sections~2 to~4 do not depend on them.
 
 \subsection{Exact Integer Verification Domain}
 
-The script \texttt{scripts/verify\_zero\_float.py} constructs $\Tam_n$ and the
-Hasse diagram of $\Int(\Tam_n)$ directly from binary tree rotations for all
-$1 \le n \le 8$ ($138{,}647$ intervals total), independently evaluates
-$\FG_n$, verifies every assertion of Theorems~\ref{thm:fg}, \ref{thm:c46},
-\ref{thm:c47}, and~\ref{thm:antichain}, and checks the eight-invariant fiber
-symmetry of Section~5. Table~\ref{tab:verify} summarizes the exact outputs
-stored in \texttt{results/verification\_results.json} (parity-checked by
+The script \texttt{scripts/verify\_zero\_float.py} builds $\Tam_n$ and the
+Hasse diagram of $\Int(\Tam_n)$ using integer and finite-set operations for
+all $1 \le n \le 8$ ($138{,}647$ intervals total), checks every assertion of
+Theorems~\ref{thm:fg}, \ref{thm:c46}, \ref{thm:c47}, and~\ref{thm:antichain},
+and checks the fiber symmetry of Section~5. A syntactic AST check
+(\texttt{scripts/audit\_zero\_float.py}) reports no float/complex constants,
+no true-division operators, and no imports from banned floating-point modules
+in \texttt{scripts/verify\_zero\_float.py} and \texttt{tests/test\_tamari.py}
+(\texttt{TOTAL\_AST=(0, 0, 0)}); this is a syntactic audit only and does not
+by itself rule out indirect floating-point operations inside arbitrary code.
+Table~\ref{tab:verify} summarizes \texttt{results/verification\_results.json}
+(checked cell-by-cell against this source by
 \texttt{scripts/check\_tex\_parity.py}). In addition, the matching-to-$\FG_n$
-converse of Theorem~\ref{thm:c47} is verified exhaustively for $n=9$
-($|\NCM(8)| = 323$, $k$-distribution $[1,28,140,140,14]$) and $n=10$
-($|\NCM(9)| = 835$, $k$-distribution $[1,36,252,420,126]$).
+map $A$ of Theorem~\ref{thm:c47} is checked exhaustively on all matchings for
+$n=9$ ($|\NCM(8)|=323$, $k$-distribution $[1,28,140,140,14]$) and $n=10$
+($|\NCM(9)|=835$, $k$-distribution $[1,36,252,420,126]$).
 
 \begin{table}[ht]
 \centering
@@ -779,44 +819,57 @@ $n$ & $|\Tam_n|$ & $|\Int(\Tam_n)|$ & $\min_{S<T} d_{\mathrm{tot}}$ & $|\mathcal
 8 & 1430 & 118668 & 8   & 127 & 127 & 28016 & 79584 & 0 \\
 \bottomrule
 \end{tabular}
-\caption{Exact zero-float verification of $\Int(\Tam_n)$ for $1 \le n \le 8$
-  (total $138{,}647$ intervals). In every order, all four valence exponents
-  agree between the Hasse diagram and the $\FG_n$ formulas, all blocking witness
-  sets are pairwise disjoint, $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n = \NCM(n-1)$
-  with $0$ comparable pairs, and the global and eight-invariant fiber symmetries
-  have $0$ asymmetries.}
+\caption{Summary of \texttt{results/verification\_results.json} for
+  $1 \le n \le 8$ ($138{,}647$ intervals). In each order, all four valence
+  exponents match between the Hasse diagram and the $\FG_n$ formulas; the
+  blocking witness sets are pairwise disjoint within each family separately
+  (the $W_i$ in $\supp(g)$, and the $W'_j$ in $\supp(f)$; cross-family
+  intersections can be nonempty);
+  $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n \cong \NCM(n-1)$ with $0$
+  distinct comparable pairs; and the global and eight-invariant fiber
+  symmetries show $0$ asymmetries.}
 \label{tab:verify}
 \end{table}
 
 \subsection{High-Precision Numerical Cross-Check}
 
-As an independent numerical sanity check only (and \emph{not} a proof of
-exactness), \texttt{scripts/hp\_check.py} evaluates the Motzkin generating
-function $M(t) = (1 - t - \sqrt{1-2t-3t^2})/(2t^2)$ and the bivariate refined
-series $F(t,u) = (1 - t - \sqrt{(1-t)^2 - 4ut^2})/(2ut^2)$ at $50$ decimal
-digits using \texttt{mpmath} (120 series terms at $t \in \{1/10, 1/20, 1/100\}$
-and $u \in \{1, 1/2, 3/4\}$ for the bivariate check with $t \in \{1/10, 1/25\}$).
-The maximum observed absolute errors are $6.87 \times 10^{-49}$ (Motzkin series
-vs.\ closed form), $6.79 \times 10^{-49}$ (algebraic equation residual
-$t^2 M^2 + (t-1)M + 1$), and $3.50 \times 10^{-49}$ (bivariate series vs.\
-closed form).
+As a numerical sanity check only (and \emph{not} a proof of exactness),
+\texttt{scripts/hp\_check.py} uses \texttt{mpmath}~1.3.0 at $50$ decimal
+digits (\texttt{mp.mp.dps = 50}), summing terms $m=0,\dots,119$ in ascending
+order via \texttt{mp.fsum}. It compares the Motzkin generating function
+$M(t) = (1 - t - \sqrt{1-2t-3t^2})/(2t^2)$ at $t \in \{1/10, 1/20, 1/100\}$
+and the bivariate series
+$F(t,u) = (1 - t - \sqrt{(1-t)^2 - 4ut^2})/(2ut^2)$ at
+$t \in \{1/10, 1/25\}$, $u \in \{1, 1/2, 3/4\}$. The reported maximum absolute
+errors are $6.87 \times 10^{-49}$ (Motzkin series vs.\ closed form),
+$6.79 \times 10^{-49}$ (residual $t^2 M^2 + (t-1)M + 1$), and
+$3.50 \times 10^{-49}$ (bivariate series vs.\ closed form).
 
 \subsection{Pure-\texttt{Init} Lean~4.36.0 Formalization}
 
-The Lean~4.36.0 package in \texttt{lean/} has zero external dependencies (pure
-\texttt{Init}), builds with \texttt{autoImplicit = false} and
-\texttt{warningAsError = true}, contains no \texttt{sorry} and no
-\texttt{native\_decide}, and passes \texttt{leanchecker --fresh TamariValence}.
-Every audited declaration depends only on a subset of the standard Lean axioms
-$\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.
-Note precisely the formalization boundary: Lean formalizes the entire
-$\FG_n$-level theory for all $n \ge 1$ (including \texttt{conjecture\_4\_6} in
-its $\FG_n$ form $\deg_{\mathrm{tot}} = n-1 \iff \deg_x = \deg_{\xb} = 0 \land \deg_y+\deg_{\yb} = n-1$),
-while the tree-to-$\FG_n$ bijection (Lemma~\ref{lem:trees}), Chapoton's
-Lemma~4.1 ($\deg_x = 0 \iff S = T$), and the binomial count
-$|\NCM(m)| = \sum_k \binom{m}{2k} C_k = M_m$ are proved analytically in
-Sections~2 to~4. Table~\ref{tab:lean} lists all $32$ audited declarations
-verbatim from \texttt{lean/AuditAxioms.lean}.
+The Lean~4.36.0 package in \texttt{lean/} imports only \texttt{Init},
+builds with \texttt{autoImplicit = false} and \texttt{warningAsError = true},
+contains no \texttt{sorry} and no \texttt{native\_decide}, and passes
+\texttt{leanchecker --fresh TamariValence}. All $32$ audited declarations in
+\texttt{lean/AuditAxioms.lean} depend only on subsets of the standard Lean
+axioms $\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.
+
+The exact formalization boundary is as follows. Lean proves the model-level
+statements over the structure \texttt{FG n} (encoding (R1), (R2), (L1),
+(L2), and (C) for $n \ge 1$): exact active-set cardinalities, the upper
+bounds of Theorem~\ref{thm:fg}(3), the general interval-form witness
+disjointness (which directly yields Theorem~\ref{thm:c46}(1) to~(2)), the
+$\FG_n$ form of Conjecture~4.6
+($\deg_{\mathrm{tot}} = n-1 \iff \deg_x = \deg_{\xb} = 0 \land \deg_y+\deg_{\yb} = n-1$),
+the set equality $\mathcal{C}_n = \mathcal{F}^{\mathrm{full}}_n$, the exact
+pairing and non-crossing properties of Lemma~\ref{lem:pairing}(2) to~(3), the
+matching-to-$\FG_n$ converse \texttt{fgFromMatching\_is\_c3}, and the
+antichain theorem \texttt{c3\_antichain}. Lean does \emph{not} formalize the
+tree-to-$\FG_n$ bijection (Lemma~\ref{lem:trees}), Chapoton's Lemma~4.1
+($\deg_x = 0 \iff S = T$), the sharpness example of Theorem~\ref{thm:c46}(4)
+(proved analytically and tested in \texttt{tests/test\_tamari.py}), or the
+Catalan/Motzkin enumeration of $\NCM(m)$. Table~\ref{tab:lean} lists all $32$
+audited declarations verbatim from \texttt{lean/AuditAxioms.lean}.
 
 \begin{longtable}{>{\ttfamily\footnotesize}l>{\ttfamily\scriptsize}l}
 \caption{All $32$ audited declarations in \texttt{TamariValence} (Lean~4.36.0, pure \texttt{Init}).}
@@ -874,15 +927,21 @@ Ann.\ Math.\ Blaise Pascal \textbf{25} (2018), no.~2, 299 to 314,
 DOI: \href{https://doi.org/10.5802/ambp.378}{10.5802/ambp.378},
 arXiv:\href{https://arxiv.org/abs/1711.05027v1}{1711.05027v1}.
 
-\bibitem{Chapoton2006}
-F.~Chapoton,
-\emph{Sur le nombre d'intervalles dans les treillis de Tamari},
-S\'em.\ Lothar.\ Combin.\ \textbf{55} (2006), Art.~B55f.
-
 \bibitem{ChatelPons2015}
 G.~Ch\^atel and V.~Pons,
 \emph{Counting smaller elements in the Tamari and $m$-Tamari lattices},
-J.\ Combin.\ Theory Ser.\ A \textbf{134} (2015), 58 to 97.
+J.\ Combin.\ Theory Ser.\ A \textbf{134} (2015), 58 to 97,
+arXiv:\href{https://arxiv.org/abs/1311.3922}{1311.3922}.
+
+\bibitem{Combe2019a}
+C.~Combe,
+\emph{Cubic realizations of Tamari interval lattices},
+arXiv:\href{https://arxiv.org/abs/1904.05841}{1904.05841} (2019).
+
+\bibitem{Combe2019b}
+C.~Combe,
+\emph{Geometric realizations of Tamari interval lattices via cubic coordinates},
+arXiv:\href{https://arxiv.org/abs/1904.00658}{1904.00658} (2019).
 
 \end{thebibliography}
 

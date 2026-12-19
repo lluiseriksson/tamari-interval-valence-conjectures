@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Non-Crossing Interval Encodings of Tamari Intervals: Resolution of Chapoton's Degree-Minimality, Motzkin-Count, and Antichain Conjectures"
+title: "Tamari Interval Diagrams and Chapoton's Valence Polynomial: Direct Proofs of Degree Minimality, Motzkin Bijection, and the Antichain Property"
 message: "If you use this software or formalization, please cite it using the metadata below."
 type: software
 authors:
