@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Non-Crossing Interval Encodings of Tamari Intervals: Resolution of Chapoton's Degree-Minimality, Motzkin-Count, and Antichain Conjectures"
+message: "If you use this software or formalization, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+license: MIT
+repository-code: "https://github.com/lluiseriksson/tamari-interval-valence-conjectures"
+date-released: "2026-12-19"

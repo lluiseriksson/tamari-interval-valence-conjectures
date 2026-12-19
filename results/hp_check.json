@@ -1,0 +1,8 @@
+{
+  "dps": 50,
+  "role": "high-precision numerical cross-check only (not a proof of exactness)",
+  "motzkin_gf_max_abs_err": "6.8690053e-49",
+  "algebraic_eq_max_residual": "6.7888224e-49",
+  "bivariate_gf_max_abs_err": "3.5013218e-49",
+  "passed": true
+}
